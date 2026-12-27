@@ -1,152 +1,55 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-
-    <title>Safar Hashim — AI, code, drawing, photography</title>
-    <meta
-      name="description"
-      content="Safar Hashim is an AI and machine learning student, developer and visual artist in Kochi, India. Lunar image correspondence, personal finance software, drawings and photography."
-    />
-    <meta name="theme-color" content="#e6e4de" />
-    <meta name="color-scheme" content="light dark" />
-
-    <!--
-      Paper is the ground this identity is built on, so paper is what a
-      first visit gets, whatever the operating system prefers. Only a
-      visitor's own choice turns it over, and it is read here — blocking,
-      before the stylesheet — so the page never paints one way and
-      repaints the other.
-    -->
-    <script>
-      try {
-        var theme = localStorage.getItem('safar-theme') === 'dark' ? 'dark' : 'light'
-        document.documentElement.dataset.theme = theme
-        if (theme === 'dark') {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#16171a')
-        }
-      } catch (e) {}
-    </script>
-
-    <!--
-      %VITE_SITE_URL% is substituted by Vite at build time from the
-      VITE_SITE_URL environment variable (set it in the Vercel project, or in
-      a local .env — see .env.example). Absolute URLs are required here:
-      crawlers and link unfurlers do not resolve relative ones.
-    -->
-    <link rel="canonical" href="%VITE_SITE_URL%/" />
-    <meta name="author" content="Safar Hashim" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Safar Hashim" />
-    <meta property="og:locale" content="en_IN" />
-    <meta property="og:url" content="%VITE_SITE_URL%/" />
-    <meta property="og:title" content="Safar Hashim" />
-    <meta
-      property="og:description"
-      content="AI and machine learning student, developer, visual artist. Kochi, India."
-    />
-    <meta property="og:image" content="%VITE_SITE_URL%/og.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="A low sun reflected across the sea." />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Safar Hashim" />
-    <meta
-      name="twitter:description"
-      content="AI and machine learning student, developer, visual artist. Kochi, India."
-    />
-    <meta name="twitter:image" content="%VITE_SITE_URL%/og.jpg" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap"
-    />
-  </head>
-  <body>
-    <!--
-      The door itself is a React component, so it cannot paint until the
-      bundle has downloaded, parsed and mounted. Until then the page was
-      simply blank, which on a slow connection is the exact thing the door
-      exists to prevent. This is the same ground and the same furniture,
-      written into the HTML so it is on screen in the first paint, with no
-      stylesheet and no script of its own. main.tsx removes it once React
-      has rendered.
-    -->
-    <div id="boot" aria-hidden="true">
-      <div class="boot-rail"><span>SSAFF.666</span><span>PORTFOLIO / 2026</span></div>
-      <div class="boot-name">SAFAR<br />HASHIM</div>
-      <div class="boot-rail"><span>LOADING</span><span>KOCHI, INDIA</span></div>
-    </div>
-    <style>
-      #boot {
-        position: fixed;
-        inset: 0;
-        z-index: 99;
-        display: grid;
-        grid-template-rows: auto 1fr auto;
-        padding: 1.5rem clamp(1.125rem, 3.4vw, 3rem);
-        background: #e6e4de;
-        color: #16171a;
-        font-family: 'Helvetica Neue', Arial, sans-serif;
-      }
-
-      :root[data-theme='dark'] #boot {
-        background: #16171a;
-        color: #e6e4de;
-      }
-
-      .boot-rail {
-        display: flex;
-        justify-content: space-between;
-        gap: 1rem;
-        font-size: 0.6875rem;
-        letter-spacing: 0.09em;
-        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-        color: #5d5e58;
-      }
-
-      :root[data-theme='dark'] .boot-rail {
-        color: #94958d;
-      }
-
-      .boot-rail:first-child {
-        padding-bottom: 1.25rem;
-        border-bottom: 1px solid #c5c3b8;
-      }
-
-      .boot-rail:last-child {
-        padding-top: 1.25rem;
-        border-top: 1px solid #c5c3b8;
-      }
-
-      :root[data-theme='dark'] .boot-rail:first-child,
-      :root[data-theme='dark'] .boot-rail:last-child {
-        border-color: #31323a;
-      }
-
-      .boot-rail:first-child span:first-child {
-        color: inherit;
-        font-weight: 600;
-      }
-
-      .boot-name {
-        align-self: center;
-        justify-self: center;
-        text-align: center;
-        font-size: clamp(4rem, 12vw, 10rem);
-        font-weight: 700;
-        line-height: 0.82;
-        letter-spacing: -0.065em;
-      }
-    </style>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safar — AI &amp; ML Portfolio</title>
+<meta name="description" content="Safar, AI and machine learning student from Pattambi, Kerala. Public GitHub projects, featuring Molevia AI and EZPark.">
+<link rel="preload" href="/Nohemi-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="icon" href="/mark.svg">
+</head>
+<body id="top">
+<div id="loader" hidden aria-hidden="true">000</div>
+<header>
+<a class="brand" href="#top"><span>Safar</span></a>
+<nav><a href="#work">[Work]</a><a href="#about">[About]</a><a href="#contact">[Contact]</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="mast"><h1>Safar</h1></div>
+<div class="sub">
+<div><small>Info</small><p>AI &amp; ML student building useful things.</p></div>
+<nav aria-label="Portfolio"><small>Nav.</small><a href="#work">Work (<span class="work-count">07</span>)</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="edition"><button class="theme" type="button" aria-label="Dark theme" aria-pressed="true"></button>©<span class="year"></span></div>
+</div>
+<div class="center">
+<div class="stage"><canvas aria-hidden="true"></canvas>
+<a class="portrait" href="#about" aria-label="About Safar"><img src="/portrait.png" alt="Halftone portrait of Safar with yellow brush marks"></a>
+</div>
+<a class="caption left" href="#project-1"><small>P.01</small>Molevia AI</a>
+<a class="caption right" href="#project-2"><small>P.02</small>EZPark</a>
+</div>
+<div class="base">
+<span>My time (IST) <time></time></span>
+<a href="#intro">Pattambi, Kerala, IN &nbsp; ↓</a>
+<span>Your time <time></time></span>
+</div>
+</section>
+<section id="intro"><p>I’m Safar, a first-year B.Tech student at Jain (Deemed-to-be) University. I study AI and machine learning, build software, and carry a camera for the things I notice along the way.</p></section>
+<section id="work"><div class="section-title"><h2>Work</h2><span>Public projects (<b class="work-count">07</b>)</span></div><div id="rows"></div></section>
+<section id="featured" aria-label="Featured projects"><div class="track"></div></section>
+<section id="about"><div class="section-title"><h2>About</h2><span>Pattambi, Kerala / IN</span></div>
+<div class="bio">
+<div><p>I’m from Pattambi, Kerala. I’m interested in computer vision and entrepreneurship. I like exploring how software can make complicated information easier to understand.</p>
+<p>Away from the keyboard, I draw on paper and a tablet and photograph people, places and changing light.</p>
+</div><div><h3>Development</h3>Python, PyTorch, Flask, React, TypeScript, Kotlin, Java, Git
+<h3>Creative tools</h3>Procreate, Adobe Lightroom, Canva, DaVinci Resolve
+</div></div></section>
+<section id="contact"><h2>Let's talk</h2>
+<div class="links"><div><a id="mail" href="mailto:safarhashim7@gmail.com">safarhashim7@gmail.com</a> <button aria-live="polite">[Copy]</button></div>
+<a href="https://github.com/safarhashim007">GitHub ↗</a><a href="https://www.linkedin.com/in/muhammed-safar-h-52384b429">LinkedIn ↗</a></div>
+<footer><span>© Safar <span class="year"></span></span><a href="#top">Back to top ↑</a></footer></section>
+</main>
+<div id="cursor"></div>
+<script type="module" src="/main.js"></script>
+</body></html>

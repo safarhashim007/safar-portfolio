@@ -1,0 +1,39 @@
+export default [
+  {
+    name:'Molevia AI', title:'Drug-Target Interaction Visualizer', type:'Research software', stack:'React · TypeScript · Flask · RDKit', status:'Research beta', year:'2026',
+    repo:'https://github.com/safarhashim007/Drug-Target-Interaction-Visualizer-',
+    demo:'https://drug-target-visualizer.onrender.com',
+    problem:'A side-by-side comparison can make a calculated score look like a measurement. How can the interface show where each value comes from?',
+    action:'I connected a React and TypeScript interface to a Flask API. RDKit analyzes SMILES and generates 3D conformers. The workspace brings PubChem and RCSB records into candidate comparisons and exportable reports.',
+    lesson:'A blank cell is ambiguous. Marking a property “Not evaluated” makes it clear that a result is missing.',
+    featured:true
+  },
+  {
+    name:'EZPark', title:'Parking System', type:'Desktop & console', stack:'Java · Swing · SQLite · JUnit', status:'Built', year:'2026',
+    repo:'https://github.com/safarhashim007/Parking-System',
+    problem:'A small lot has 10 two-wheeler slots and 5 car slots. Attendants need to see which spaces are free, even after the app restarts.',
+    action:'I built a Java parking manager with Swing and console modes. It assigns slots, bills by parking time, checks monthly passes and reports revenue. On startup, it restores active tickets from SQLite to mark occupied slots.',
+    lesson:'Sharing the parking rules between both interfaces let me test billing and slot allocation with JUnit independently of the desktop UI.',
+    featured:true
+  },
+  {
+    name:'CHANDRA', title:'Matching lunar images under changing light', type:'Computer vision', stack:'RoMa v2 · LRO NAC', status:'Research prototype', year:'2026',
+    repo:'https://github.com/safarhashim007/Chandra'
+  },
+  {
+    name:'KitchenFlow', title:'Kitchen tickets and station routing', type:'Restaurant operations', stack:'Node.js · JavaScript', status:'Portfolio release', year:'2026',
+    repo:'https://github.com/safarhashim007/KitchenFlow'
+  },
+  {
+    name:'Placement Eligibility Checker', title:'Screening by CGPA, arrears and skill score', type:'Console application', stack:'Java · File storage', status:'Built', year:'2026',
+    repo:'https://github.com/safarhashim007/Placement-eligibility-checker-system'
+  },
+  {
+    name:'Student Grade Manager', title:'Subject grades and per-student averages', type:'Command line', stack:'Python · File storage', status:'Built', year:'2026',
+    repo:'https://github.com/safarhashim007/student-grade-manager'
+  },
+  {
+    name:'Expense Tracker', title:'Daily expenses, categories and spending totals', type:'Command line', stack:'Python · File storage', status:'Built', year:'2026',
+    repo:'https://github.com/safarhashim007/Expense-tracker'
+  }
+]
