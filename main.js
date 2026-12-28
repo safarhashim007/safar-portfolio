@@ -82,17 +82,12 @@ mm.add(motion,()=>{
   ScrollTrigger.create({start:()=>Math.min(mast.offsetHeight+102,innerHeight*.45),end:'max',
     onLeaveBack:()=>{if(!$('.opening')&&!returning?.isActive())returning=replay(title,fit)}
   })
-  const lines=SplitText.create('#intro p',{type:'lines',mask:'lines',autoSplit:true,onSplit(split){
-    return gsap.from(split.lines,{yPercent:110,ease:'power3.out',stagger:.095,duration:.44,
-      scrollTrigger:{start:()=>innerHeight*1.34,end:'max',toggleActions:'play none none reverse'}})
-  }})
   const story=gsap.timeline({onUpdate:()=>portrait?.draw(warp.amount,warp.scale),defaults:{ease:'none'},scrollTrigger:{
     trigger:'.hero',start:'top top',end:()=>'+='+innerHeight*2.12,pin:true,scrub:true,invalidateOnRefresh:true
   }})
   const rise=()=>photo.offsetTop+photo.offsetParent.offsetTop
   const zoom=()=>Math.max(innerWidth/photo.offsetWidth,innerHeight/photo.offsetHeight)
   story.to('.cover-head',{y:()=>-innerHeight,duration:1},0)
-    .fromTo('.signature>span',{autoAlpha:1},{autoAlpha:0,duration:.15},0)
     .to('.photo-link .monogram',{y:()=>-innerHeight,duration:.85},0)
     .to(photo,{y:()=>innerHeight*.35-rise(),scale:()=>innerWidth*.56/photo.offsetWidth,duration:.73,ease:'power1.inOut'},0)
     .to(photo,{y:()=>Math.min(0,innerHeight-photo.offsetHeight*zoom())*.21-rise(),scale:()=>zoom()*.982,duration:.5,ease:'sine.inOut'},.73)
@@ -100,7 +95,7 @@ mm.add(motion,()=>{
     .to(warp,{amount:0,duration:.5,ease:'sine.inOut'},.84)
     .to(photo,{scale:()=>zoom()*1.025,y:()=>-rise()-(photo.offsetHeight*zoom()*1.025-innerHeight)*.22,duration:.67,ease:'power2.out'},1.23)
     .set('#intro',{autoAlpha:1},1.34)
-    .fromTo('#intro small,.initials,#intro a',{opacity:0},{opacity:1,duration:.09},1.34)
+    .fromTo('#intro .initials,#intro a',{opacity:0},{opacity:1,duration:.09},1.34)
     .to(warp,{scale:1.06,duration:.87},1.25)
     .to('.photo img',{scale:1.06,duration:.87},1.25)
   const footer=gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top 96%',end:'bottom bottom',scrub:true}})
@@ -114,7 +109,7 @@ mm.add(motion,()=>{
   footer.eventCallback('onUpdate',()=>{
     $('.endmark svg').style.filter=footer.progress()>.997?'none':'url(#melt)'
   })
-  return ()=>{returning?.progress(1);lines.revert();portrait?.dispose();$('.endmark svg').style.filter='';gsap.ticker.remove(frame);lenis.destroy();lenis=null;loader.hidden=true}
+  return ()=>{returning?.progress(1);portrait?.dispose();$('.endmark svg').style.filter='';gsap.ticker.remove(frame);lenis.destroy();lenis=null;loader.hidden=true}
 })
 function navigate(id){
   const target=document.getElementById(id)

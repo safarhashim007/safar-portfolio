@@ -124,7 +124,6 @@ export function openCover(title,fit){
   }else{
     tl.from(split.chars,reveal,0)
       .from('.sub',{opacity:0,y:12,duration:.45},.45)
-      .from('.signature>span',{y:10,duration:.42,stagger:.032},.56)
   }
   for(const event of controls)window.addEventListener(event,skip,{passive:true})
   motion.addEventListener('change',skip)
