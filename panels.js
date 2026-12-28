@@ -1,0 +1,204 @@
+import {heatWave} from './heat'
+import gsap from 'gsap'
+import projects from './projects'
+
+const $=s=>document.querySelector(s)
+const motion=()=>matchMedia('(prefers-reduced-motion:no-preference)').matches
+const initials=['MA','EZ','CH','KF','PE','SG','ET']
+const paths=projects.map(p=>'#work/'+p.name.toLowerCase().replaceAll(' ','-'))
+const code=i=>String(i+1).padStart(2,'0')
+const caption=(label,value)=>`<span><small>${label}</small>${value}</span>`
+const badge=i=>`<span>P.${code(i)}</span><span>${initials[i]}</span>`
+function facts(p,first){
+  return `<div class="facts">${first}${caption('Name',p.name)}${caption('Type',p.type+' / '+p.status)}${caption('Year',p.year)}</div>`
+}
+export function panels(getScroll){
+  const about=$('#about'), detail=$('#detail')
+  const entries=$('#rows'),trail=$('#trail')
+  const print=$('.photo-link svg')
+  $('.panel-mark').append(print.cloneNode(true))
+  $('.landscape').append(print.cloneNode(true))
+  $('.panel-links').append($('#mail').cloneNode(true))
+  $('.panel-links a:last-child').removeAttribute('id')
+  for(const a of document.querySelectorAll('.social a'))$('.panel-social').append(a.cloneNode(true))
+  projects.forEach((p,i)=>{
+    entries.insertAdjacentHTML('beforeend',`<div class="entry">
+      <a class="row" href="${paths[i]}" aria-label="P.${code(i)} ${p.name} — ${p.title}" aria-haspopup="dialog">
+      ${badge(i)}
+      <svg viewBox="0 0 110 48" aria-hidden="true"><path d="M0 24H103M82 2Q87 17 104 24Q87 31 82 46" fill="none" stroke="currentColor" stroke-width="8"/></svg></a>
+      ${facts(p,`<div><a class="repository" href="${p.repo}" aria-label="View ${p.name} on GitHub">Project ${code(i)} ↗</a>${p.featured?'<b>Featured</b>':''}</div>`)}
+    </div>`)
+  })
+  const rows=[...entries.querySelectorAll('.row')]
+  let stopWave,current=null,selected=-1,trigger,animation,leaving=false
+  function render(i){
+    const p=projects[i], next=(i+1)%projects.length
+    const copy=p.featured?['Problem','What I did','What I learned'].map((title,k)=>
+      `<div class="essay"><h3>${title}</h3><p>${[p.problem,p.action,p.lesson][k]}</p></div>`):[]
+    detail.innerHTML=`<div class="project-fixed">
+      <div class="row" aria-hidden="true">${badge(i)}</div>
+      <a class="outbound" href="${p.repo}">GitHub ↗</a>
+      ${facts(p,'<button class="back" autofocus>← Back to home</button>')}
+      <div class="project-info"><div><small>${p.featured?'Featured':'Info'}</small>
+        <div><h2 id="case-name">${p.name}</h2>${p.title}
+        ${p.demo?`<a href="${p.demo}">Demo (sign-in required) ↗</a>`:''}</div></div>
+        <div><small>Tools</small><div>${p.stack}<a href="${paths[next]}">Next / ${projects[next].name} →</a></div></div>
+      </div></div>
+      <div class="project-flow" tabindex="0" aria-label="${p.name} project details">
+        <div class="project-reel">
+          <figure></figure>${copy.join('')}
+          <div class="reel-end"><button>← Back to home</button><a href="${p.repo}">View source ↗</a></div>
+        </div>
+      </div><span class="return-note" hidden aria-hidden="true">Back to home</span>`
+    const poster=new Image()
+    poster.src=p.poster
+    poster.decoding='async'
+    poster.alt=p.name+' poster — '+p.title
+    detail.querySelector('figure').append(poster)
+    detail.scrollTop=0
+    for(const b of detail.querySelectorAll('button'))b.onclick=back
+  }
+  function enter(node,opener,i=-1){
+    animation?.kill()
+    stopWave?.()
+    if(!current){
+      trigger=opener
+      getScroll()?.stop()
+      document.body.classList.add('viewing')
+    }
+    current=node
+    selected=i
+    leaving=false
+    if(i>=0)render(i)
+    node.append(trail)
+    if(!node.open)node.showModal()
+    node.scrollTop=0
+    if(node===about)$('.sheet').scrollTop=0
+    node.querySelector('button').focus({preventScroll:true})
+    if(!motion()){
+      if(i>=0)align(i)
+      return
+    }
+    animation=gsap.timeline()
+    if(node===about){
+      animation.fromTo(node,{'--dim':0},{'--dim':.66,duration:.62},0)
+        .fromTo($('.sheet'),{yPercent:105,clipPath:bow(1)},{yPercent:0,clipPath:bow(0),duration:.96,ease:'power3.out'},0)
+    }else{
+      const y=rows[i].getBoundingClientRect().top-parseFloat(getComputedStyle(detail).paddingTop)
+      const head=$('.project-fixed')
+      animation.fromTo(node,{opacity:0},{opacity:1,duration:.38},0)
+        .call(()=>{stopWave=heatWave(detail.querySelector('figure'),projects[i].preview)},[],.52)
+        .call(()=>align(i),[],.38)
+        .fromTo(head,{y:Math.max(-innerHeight,Math.min(innerHeight,y))},{y:0,duration:.46,ease:'power3.inOut'},0)
+        .fromTo($('.project-reel'),{y:innerHeight*.65},{y:0,duration:1.02,ease:'power3.out'},.39)
+        .fromTo($('.project-info'),{opacity:0,y:16},{opacity:1,y:0,duration:.5},.48)
+    }
+  }
+  function bow(strength){
+    const top=Array.from({length:25},(_,i)=>i/24*100+'% '+(strength*8*(2*i/24-1)**2)+'%')
+    return 'polygon('+top.join(',')+',100% 100%,0% 100%)'
+  }
+  function align(i){
+    const y=rows[i].getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(detail).paddingTop)
+    if(getScroll())getScroll().scrollTo(y,{immediate:true,force:true})
+    else window.scrollTo(0,y)
+  }
+  function close(){
+    if(!current||leaving)return
+    leaving=true
+    wheel?.kill()
+    const node=current
+    if(node===detail){
+      trigger=rows[selected]
+      align(selected)
+    }
+    function finish(){
+      document.body.append(trail)
+      node.close()
+      node.removeAttribute('style')
+      if(node===about)$('.sheet').removeAttribute('style')
+      else node.replaceChildren()
+      current=null
+      leaving=false
+      document.body.classList.remove('viewing')
+      getScroll()?.start()
+      trigger?.focus({preventScroll:true})
+    }
+    animation?.kill()
+    stopWave?.()
+    if(!motion())return finish()
+    animation=gsap.timeline({onComplete:finish})
+    if(node===about){
+      const curve={value:0}
+      animation.to(curve,{value:1,duration:.33,ease:'power2.in',onUpdate:()=>{
+        const left=Array.from({length:25},(_,i)=> (62*curve.value*(1-(i/12-1)**2))+'% '+(100-i/24*100)+'%')
+        $('.sheet').style.clipPath='polygon(0% 0%,100% 0%,100% 100%,'+left.join(',')+')'
+      }},0)
+        .to($('.sheet'),{xPercent:108,duration:.34,ease:'power3.in'},0)
+        .to(node,{'--dim':0,duration:.56},0)
+    }else{
+      animation.to($('.project-reel'),{scaleX:.38,skewY:4,transformOrigin:'left',duration:.51,ease:'power3.in'},0)
+        .to(node,{opacity:0,duration:.46,ease:'power2.inOut'},.12)
+    }
+  }
+  function back(){
+    if(current===detail && history.state?.projectView)history.back()
+    else{
+      if(current===detail)history.replaceState(null,'',location.pathname+location.search)
+      close()
+    }
+  }
+  for(const node of [detail,about]){
+    node.oncancel=e=>{e.preventDefault();back()}
+    node.addEventListener('click',e=>{
+      if(node===about && e.target===about)back()
+      if(node===detail && !e.target.closest('button,a,.project-flow,.project-info,.facts')&&!getSelection().toString())back()
+    })
+  }
+  $('#about button').onclick=back
+  let wheel
+  detail.addEventListener('wheel',e=>{
+    if(innerWidth<=900||e.ctrlKey)return
+    e.preventDefault()
+    const flow=$('.project-flow')
+    const delta=e.deltaY*(e.deltaMode===1?20:e.deltaMode===2?innerHeight:1)
+    if(!motion()){flow.scrollTop+=delta;return}
+    const origin=wheel?.isActive()&&wheel.targets()[0]===flow?wheel.vars.scrollTop:flow.scrollTop
+    wheel=gsap.to(flow,{scrollTop:gsap.utils.clamp(0,flow.scrollHeight-flow.clientHeight,origin+delta),overwrite:true,duration:.48,ease:'power3.out'})
+  },{passive:false})
+  detail.onkeydown=e=>{
+    if(innerWidth<=900||!['PageDown','PageUp','ArrowDown','ArrowUp','Home','End'].includes(e.key))return
+    e.preventDefault()
+    const flow=$('.project-flow')
+    const step=innerHeight*.83
+    flow.scrollBy({top:({PageDown:step,PageUp:-step,ArrowDown:64,ArrowUp:-64,Home:-flow.scrollHeight,End:flow.scrollHeight})[e.key],behavior:motion()?'smooth':'instant'})
+  }
+  detail.onpointermove=e=>{
+    const note=$('.return-note')
+    if(!note)return
+    note.hidden=!!e.target.closest('button,a,.project-flow,.project-info,.facts')
+    note.style.transform='translate('+Math.min(innerWidth-110,e.clientX+14)+'px,'+Math.min(innerHeight-26,e.clientY+12)+'px)'
+  }
+  function route(){
+    const i=paths.indexOf(location.hash)
+    if(i<0){close();return}
+    if(selected===i&&current===detail&&!leaving)return
+    if(current===about)return
+    if(!current)align(i)
+    enter(detail,rows[i],i)
+  }
+  document.addEventListener('click',e=>{
+    const link=e.target.closest('a')
+    if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.defaultPrevented)return
+    if(leaving){e.preventDefault();return}
+    const i=paths.indexOf(link.hash)
+    if(i<0)return
+    e.preventDefault()
+    const replacing=current===detail
+    history[replacing?'replaceState':'pushState']({projectView:replacing?history.state?.projectView:true},'',paths[i])
+    enter(detail,replacing?trigger:link,i)
+  })
+  window.addEventListener('popstate',route)
+  window.addEventListener('hashchange',route)
+  return {route,openAbout:()=>enter(about,document.activeElement)}
+}

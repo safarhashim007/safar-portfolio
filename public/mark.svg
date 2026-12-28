@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 24 24"><g stroke="#1E1D1C" stroke-width="3.5"><path id="a" d="M0 -12V12M-12 0H12"/><use href="#a" transform="rotate(45)"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><filter id="blur"><feGaussianBlur stdDeviation="3"/></filter><circle cx="16" cy="16" r="11" filter="url(#blur)" fill="#b51020"/></svg>

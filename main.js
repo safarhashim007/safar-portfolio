@@ -1,7 +1,16 @@
+import {thermalHover} from './heat'
+import {pointer} from './pointer'
+import {panels} from './panels'
+import {ink} from './ink'
+import {surfaces} from './surfaces'
+import {trail} from './trail.js'
+import {openCover,replay} from './opening.js'
+import '@fontsource/barlow-condensed/latin-800.css'
 import {chain} from './chain.js'
 import '@fontsource/geist-mono/latin-400.css'
 import 'lenis/dist/lenis.css'
 import './style.css'
+import './views.css'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import {SplitText} from 'gsap/SplitText'
@@ -11,44 +20,12 @@ import projects from './projects'
 gsap.registerPlugin(ScrollTrigger, SplitText)
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
-const featured=projects.filter(project=>project.featured)
-all('.work-count').forEach(el=>el.textContent=String(projects.length).padStart(2,'0'))
-projects.forEach((project,i)=>{
-  const {name,title,type,stack,status,problem,action,lesson,year,repo,demo}=project
-  const number='P.'+String(i+1).padStart(2,'0')
-  const position=featured.indexOf(project)
-  const destination=position>=0?'#project-'+(position+1):repo
-  $('#rows').insertAdjacentHTML('beforeend',`<div class="entry">
-    <span class="number">${number}</span>
-    <a class="row" href="${destination}"><strong>${name}</strong><small>${title}</small></a>
-    <div class="details"><span>${type}</span><small>${stack}</small></div>
-    <span class="year-label">${year}</span><span class="status">${status}</span>
-    <a class="repository" href="${repo}" aria-label="View ${name} on GitHub">GitHub ↗</a>
-  </div>`)
-  if(position<0)return
-  $('.track').insertAdjacentHTML('beforeend',`<article tabindex="-1" id="project-${position+1}">
-    <div class="meta"><span>Featured / ${number}</span><span>${status}</span></div>
-    <h2>${name}</h2>
-    <div class="case-copy">
-      <div><h3>Problem</h3><p>${problem}</p></div>
-      <div><h3>What I did</h3><p>${action}</p></div>
-      <div><h3>What I learned</h3><p>${lesson}</p></div>
-    </div>
-    <div class="actions"><a href="${repo}">View source ↗</a>${demo?`<a href="${demo}">Demo (sign-in required) ↗</a>`:''}
-    <a class="next" href="${position===featured.length-1?'#work':'#project-'+(position+2)}">${position===featured.length-1?'Work index ↑':featured[position+1].name+' →'}</a></div>
-  </article>`)
-})
-const theme=$('.theme')
-function setTheme(dark){
-  document.documentElement.classList.toggle('light',!dark)
-  theme.setAttribute('aria-pressed',String(dark))
-}
-try{setTheme(localStorage.getItem('safar-cover')!=='light')}catch{}
-theme.onclick=()=>{
-  const dark=document.documentElement.classList.contains('light')
-  setTheme(dark)
-  try{localStorage.setItem('safar-cover',dark?'dark':'light')}catch{}
-}
+let lenis
+all('.work-count').forEach(el=>el.textContent=String(projects.length))
+const views=panels(()=>lenis)
+$('.endmark').append($('.photo-link svg').cloneNode(true))
+const about=$('#about')
+
 try{chain($('.stage'))}catch(error){console.warn(error)}
 const times = ['Asia/Kolkata',undefined].map(timeZone=>new Intl.DateTimeFormat('en-GB',{timeZone,timeStyle:'medium'}))
 function tick(){
@@ -75,31 +52,22 @@ $('.links button').onclick=async e=>{
   reset=setTimeout(()=>button.textContent='[Copy]',2400)
 }
 const motion='(prefers-reduced-motion:no-preference)'
-const loader=$('#loader')
-try{
-  if(matchMedia(motion).matches && !localStorage.getItem('safar-visited')){
-    localStorage.setItem('safar-visited','1')
-    loader.hidden=false
-    gsap.timeline().to({n:0},{n:100,duration:.72,onUpdate(){
-      loader.textContent=String(Math.round(this.targets()[0].n)).padStart(3,'0')
-    }}).to(loader,{yPercent:-100,duration:.56,ease:'power4.inOut',onComplete:()=>loader.hidden=true})
-  }
-}catch{}
 const title=$('h1'), mast=$('.mast')
 function fit(){
-  const ctx=document.createElement('canvas').getContext('2d')
-  ctx.font='700 100px Nohemi, sans-serif'
-  const metrics=ctx.measureText('SAFAR')
-  const size=mast.clientWidth/(metrics.actualBoundingBoxLeft+metrics.actualBoundingBoxRight-4*1.4)*100
+  // Measure live text so the letter animation and plain text fit equally well.
+  title.style.fontSize='100px'
+  const size=100*mast.clientWidth/(title.offsetWidth-4)
   title.style.fontSize=size+'px'
-  title.style.left=metrics.actualBoundingBoxLeft*size/100+'px'
-  mast.style.height=(metrics.actualBoundingBoxAscent+metrics.actualBoundingBoxDescent)*size/100+'px'
-  title.style.top=(mast.offsetHeight-title.offsetHeight)/2+size*.078+'px'
+  title.style.left=-size*.022+'px'
+  mast.style.height=size*.735+'px'
+  title.style.top=-size*.19+'px'
 }
 fit()
 window.addEventListener('resize',fit)
+$('.initials').append($('.photo-link svg').cloneNode(true))
+openCover(title,fit)
 document.fonts.ready.then(()=>{fit();ScrollTrigger.refresh()})
-let lenis, pin
+
 const mm=gsap.matchMedia()
 mm.add(motion,()=>{
   lenis=new Lenis({lerp:.1})
@@ -107,75 +75,73 @@ mm.add(motion,()=>{
   const frame=t=>lenis.raf(t*1000)
   gsap.ticker.add(frame)
   gsap.ticker.lagSmoothing(0)
-  const reveal=(el,trigger)=>{
-    SplitText.create(el,{type:'lines',mask:'lines',autoSplit:true,onSplit:split=>
-      gsap.from(split.lines,{yPercent:110,duration:.9,ease:'power4.out',stagger:.08,scrollTrigger:trigger})})
-  }
-  all('.section-title h2,#contact h2').forEach(el=>reveal(el,{trigger:el,start:'top 92%'}))
-  const words=SplitText.create('#intro p',{type:'words'}).words
-  gsap.from(words,{opacity:.15,stagger:.1,ease:'none',scrollTrigger:{trigger:'#intro p',start:'top 88%',end:'bottom 68%',scrub:true}})
-  gsap.from(mast,{clipPath:'inset(100% 0 0 0)',duration:.9,ease:'power4.out',delay:loader.hidden?0:.86})
-  gsap.from('.center',{y:44,opacity:0,duration:1,ease:'power4.out',delay:loader.hidden?0:.9})
-  const brand=$('.brand span')
-  gsap.timeline({scrollTrigger:{start:0,end:()=>mast.offsetHeight+48,scrub:true,invalidateOnRefresh:true}})
-    .to(title,{x:()=>brand.offsetLeft-mast.offsetLeft,y:()=>mast.offsetHeight+48+brand.offsetTop-mast.offsetTop-title.offsetTop+3,
-      scale:()=>parseFloat(getComputedStyle(brand).fontSize)/parseFloat(title.style.fontSize),ease:'none',duration:1},0)
-    .to(title,{opacity:0,duration:.08},.92)
-  return ()=>{gsap.ticker.remove(frame);lenis.destroy();lenis=null;loader.hidden=true}
-})
-function headerState(){
-  $('header').classList.toggle('visible',scrollY>mast.offsetHeight+24)
-}
-window.addEventListener('scroll',headerState)
-headerState()
-const distance=featured.length-1
-mm.add({motion,wide:'(min-width:1000px) and (min-height:700px)'},({conditions})=>{
-  if(!conditions.motion)return
-  let tween
-  if(conditions.wide){
-    tween=gsap.to('.track',{xPercent:-100*distance,ease:'none',scrollTrigger:{trigger:'#featured',pin:true,start:'top top',end:()=>'+='+innerWidth*distance,scrub:true,invalidateOnRefresh:true}})
-    pin=tween.scrollTrigger
-  }
-  all('article h2').forEach((el,i)=>{
-    const trigger=tween && i>0
-      ? {trigger:el,containerAnimation:tween,start:'left 95%'}
-      : {trigger:el,start:'top 92%'}
-    SplitText.create(el,{type:'lines',mask:'lines',autoSplit:true,onSplit:split=>
-      gsap.from(split.lines,{yPercent:110,duration:.9,ease:'power4.out',stagger:.08,scrollTrigger:trigger})})
+  const photo=$('.photo')
+  const portrait=surfaces($('.hero'),[photo.querySelector('img')])
+  const warp={amount:0,scale:1.04}
+  let returning
+  ScrollTrigger.create({start:()=>Math.min(mast.offsetHeight+102,innerHeight*.45),end:'max',
+    onLeaveBack:()=>{if(!$('.opening')&&!returning?.isActive())returning=replay(title,fit)}
   })
-  return ()=>{pin=null}
+  const lines=SplitText.create('#intro p',{type:'lines',mask:'lines',autoSplit:true,onSplit(split){
+    return gsap.from(split.lines,{yPercent:110,ease:'power3.out',stagger:.095,duration:.44,
+      scrollTrigger:{start:()=>innerHeight*1.34,end:'max',toggleActions:'play none none reverse'}})
+  }})
+  const story=gsap.timeline({onUpdate:()=>portrait?.draw(warp.amount,warp.scale),defaults:{ease:'none'},scrollTrigger:{
+    trigger:'.hero',start:'top top',end:()=>'+='+innerHeight*2.12,pin:true,scrub:true,invalidateOnRefresh:true
+  }})
+  const rise=()=>photo.offsetTop+photo.offsetParent.offsetTop
+  const zoom=()=>Math.max(innerWidth/photo.offsetWidth,innerHeight/photo.offsetHeight)
+  story.to('.cover-head',{y:()=>-innerHeight,duration:1},0)
+    .fromTo('.signature>span',{autoAlpha:1},{autoAlpha:0,duration:.15},0)
+    .to('.photo-link .monogram',{y:()=>-innerHeight,duration:.85},0)
+    .to(photo,{y:()=>innerHeight*.35-rise(),scale:()=>innerWidth*.56/photo.offsetWidth,duration:.73,ease:'power1.inOut'},0)
+    .to(photo,{y:()=>Math.min(0,innerHeight-photo.offsetHeight*zoom())*.21-rise(),scale:()=>zoom()*.982,duration:.5,ease:'sine.inOut'},.73)
+    .to(warp,{amount:1,duration:.84,ease:'sine.inOut'},0)
+    .to(warp,{amount:0,duration:.5,ease:'sine.inOut'},.84)
+    .to(photo,{scale:()=>zoom()*1.025,y:()=>-rise()-(photo.offsetHeight*zoom()*1.025-innerHeight)*.22,duration:.67,ease:'power2.out'},1.23)
+    .set('#intro',{autoAlpha:1},1.34)
+    .fromTo('#intro small,.initials,#intro a',{opacity:0},{opacity:1,duration:.09},1.34)
+    .to(warp,{scale:1.06,duration:.87},1.25)
+    .to('.photo img',{scale:1.06,duration:.87},1.25)
+  const footer=gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top 96%',end:'bottom bottom',scrub:true}})
+  footer.fromTo('.endmark svg',{scaleY:.5,yPercent:-73,transformOrigin:'center'},{scaleY:1.07,yPercent:-4,duration:.75,ease:'power2.out'},0)
+    .to('.endmark svg',{scaleY:1,yPercent:0,duration:.25,ease:'sine.out'},.75)
+    .fromTo('#melt feDisplacementMap',{attr:{scale:170}},{attr:{scale:0},duration:.93,ease:'power2.out'},0)
+    .from('.stage',{opacity:0,y:42,duration:.48,ease:'power2.out'},.41)
+  gsap.from('.directory>*',{opacity:0,y:8,duration:.41,delay:.14,stagger:.024,scrollTrigger:{
+    trigger:'#contact',start:'top 3%',end:'max',toggleActions:'play none none reverse'
+  }})
+  footer.eventCallback('onUpdate',()=>{
+    $('.endmark svg').style.filter=footer.progress()>.997?'none':'url(#melt)'
+  })
+  return ()=>{returning?.progress(1);lines.revert();portrait?.dispose();$('.endmark svg').style.filter='';gsap.ticker.remove(frame);lenis.destroy();lenis=null;loader.hidden=true}
 })
 function navigate(id){
   const target=document.getElementById(id)
   if(!target)return
-  const article=target.matches('article')
-  const y=article && pin?pin.start+all('article').indexOf(target)*(pin.end-pin.start)/distance:
-    id==='top'?0:target.getBoundingClientRect().top+scrollY-$('header').offsetHeight
+  if(target===about)return views.openAbout()
+  const y=
+    id==='top'?0:id==='intro' && lenis?innerHeight*1.9:target.getBoundingClientRect().top+scrollY
   const focus=()=>{target.tabIndex=-1;target.focus({preventScroll:true})}
   if(lenis)lenis.scrollTo(y,{onComplete:focus})
   else {window.scrollTo(0,y);focus()}
 }
-all('article').forEach((article,i)=>article.addEventListener('focusin',event=>{
-  if(pin && event.target!==article){
-    $('#featured').scrollLeft=0
-    lenis.scrollTo(pin.start+i*innerWidth,{immediate:true})
-  }
-}))
 all('a[href^="#"]').forEach(a=>a.onclick=e=>{
-  if(e.metaKey||e.ctrlKey||e.shiftKey)return
+  if(e.metaKey||e.ctrlKey||e.shiftKey||a.hash.startsWith('#work/'))return
   e.preventDefault()
   navigate(a.hash.slice(1))
 })
-window.addEventListener('load',()=>{ScrollTrigger.refresh();if(location.hash)navigate(location.hash.slice(1))})
+window.addEventListener('load',()=>{ScrollTrigger.refresh();if(location.hash.startsWith('#work/'))views.route();else if(location.hash)navigate(location.hash.slice(1))})
 mm.add(motion+' and (hover:hover) and (pointer:fine) and (min-width:901px)',()=>{
-  const dot=$('#cursor')
-  function move({clientX:x,clientY:y,target}){
-    document.body.classList.add('custom')
-    gsap.set(dot,{x,y,opacity:1})
-    gsap.to(dot,{scale:target.closest('a,button')?2.1:1,duration:.18,overwrite:'auto'})
-  }
-  function hide(){document.body.classList.remove('custom');gsap.set(dot,{opacity:0})}
-  window.addEventListener('mousemove',move)
-  document.addEventListener('mouseleave',hide)
-  return ()=>{hide();window.removeEventListener('mousemove',move);document.removeEventListener('mouseleave',hide)}
+  const stopHeat=thermalHover(),stopTrail=trail($('#trail')),stopPointer=pointer()
+  return ()=>{stopHeat();stopPointer();stopTrail()}
+})
+mm.add(motion+' and (hover:hover) and (pointer:fine) and (min-width:901px)',()=>{
+  const posters=projects.map(p=>{
+    const img=new Image()
+    img.fetchPriority='low'
+    img.src=p.preview
+    return img
+  })
+  return ink(posters,all('.entry'))
 })

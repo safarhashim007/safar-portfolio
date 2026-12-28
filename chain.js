@@ -1,3 +1,4 @@
+import {heatMap} from './heat'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
@@ -55,6 +56,11 @@ export function chain(stage) {
     draw()
   })
   mesh(plate,new T.PlaneGeometry(180,180),new T.MeshBasicMaterial({map:print}),0,0,11)
+  const glow=new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false})
+  const thermal=mesh(plate,new T.PlaneGeometry(180,180),glow,0,0,11.1)
+  thermal.visible=false
+  let touched=-Infinity
+  const fine=matchMedia('(hover:hover) and (pointer:fine) and (min-width:901px)')
   ring(plate,9,3,0,104,0).rotation.y=-.8
   const reduce=matchMedia('(prefers-reduced-motion:reduce)')
   let angle=-.15,speed=0,aim=-.11,tilt=0,frame=0,last=0
@@ -66,18 +72,32 @@ export function chain(stage) {
   }
   function animate(t){
     frame=0
-    if(reduce.matches){angle=-.11;tilt=0;draw();return}
+    if(reduce.matches){thermal.visible=false;angle=-.11;tilt=0;draw();return}
+    if(thermal.visible){
+      const target=Math.max(0,1-Math.max(0,t-touched-120)/950)
+      glow.opacity+=(target*.84-glow.opacity)*.22
+      thermal.visible=target>0 || glow.opacity>.01
+    }
     const dt=Math.min(.045,(t-last)/1000)
     last=t
     speed+=(-42*(angle-aim)-5*speed)*dt
     angle+=speed*dt
     tilt+=((aim+.11)*1.6-tilt)*dt*8
     draw()
-    if(Math.abs(speed)+Math.abs(angle-aim)+Math.abs((aim+.11)*1.6-tilt)>.001)run()
+    if(thermal.visible || Math.abs(speed)+Math.abs(angle-aim)+Math.abs((aim+.11)*1.6-tilt)>.001)run()
   }
   function run(){if(!frame)frame=requestAnimationFrame(animate)}
   stage.onpointermove=e=>{
     const r=stage.getBoundingClientRect()
+    if(!reduce.matches && fine.matches && art.naturalWidth){
+      if(!glow.map){
+        glow.map=new T.CanvasTexture(heatMap(art))
+        glow.map.colorSpace=T.SRGBColorSpace
+        glow.needsUpdate=true
+      }
+      thermal.visible=true
+      touched=performance.now()
+    }
     aim=(e.clientX-r.left)/r.width*.56-.28
     run()
   }

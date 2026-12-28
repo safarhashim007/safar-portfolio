@@ -5,51 +5,104 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Safar — AI &amp; ML Portfolio</title>
 <meta name="description" content="Safar, AI and machine learning student from Pattambi, Kerala. Public GitHub projects, featuring Molevia AI and EZPark.">
-<link rel="preload" href="/Nohemi-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/curls-2x.webp" as="image">
 <link rel="icon" href="/mark.svg">
 </head>
 <body id="top">
-<div id="loader" hidden aria-hidden="true">000</div>
+<div id="loader" hidden aria-hidden="true">
+  <div class="blackout"></div>
+  <div class="scan">
+    <div class="scan-print">
+      <img data-cover src="/curls-2x.webp" alt="">
+      <canvas width="450" height="540"></canvas>
+    </div>
+    <div class="scope">
+      <svg viewBox="0 0 250 300" fill="none" stroke="currentColor">
+        <path d="M14 0H0V14 M236 0H250V14 M0 286V300H14 M236 300H250V286" stroke-width="2"/>
+      </svg>
+      <div class="beam"></div>
+      <div class="readout"><span>Safar Hashim</span><span class="percent">000%</span></div>
+    </div>
+  </div>
+</div>
 <header>
-<a class="brand" href="#top"><span>Safar</span></a>
+<a class="brand" href="#top"><span>Safar Hashim</span></a>
 <nav><a href="#work">[Work]</a><a href="#about">[About]</a><a href="#contact">[Contact]</a></nav>
 </header>
 <main>
 <section class="hero">
-<div class="mast"><h1>Safar</h1></div>
+<div class="cover-head"><div class="mast"><h1>Safar Hashim</h1></div>
 <div class="sub">
-<div><small>Info</small><p>AI &amp; ML student building useful things.</p></div>
-<nav aria-label="Portfolio"><small>Nav.</small><a href="#work">Work (<span class="work-count">07</span>)</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<div class="edition"><button class="theme" type="button" aria-label="Dark theme" aria-pressed="true"></button>©<span class="year"></span></div>
+<div><small>Info</small><p>AI &amp; ML student building useful things.<br>Exploring computer vision, software<br>and photography.</p></div>
+<nav aria-label="Portfolio"><small>Nav.</small><a href="#top">Home</a><a href="#work">Projects (<span class="work-count">07</span>)</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="edition">©<span class="year"></span></div>
+</div>
 </div>
 <div class="center">
-<div class="stage"><canvas aria-hidden="true"></canvas>
-<a class="portrait" href="#about" aria-label="About Safar"><img src="/portrait.png" alt="Halftone portrait of Safar with yellow brush marks"></a>
+<div class="signature">
+<span class="before">Safar Hashim is<br>from Pattambi, Kerala,</span>
+<a class="photo-link" href="#intro" aria-label="Read more about Safar">
+<svg class="monogram" viewBox="0 0 104 31" aria-hidden="true" fill="currentColor"><path d="M0 5 12 0H40L51 5V10H13V12H51V26L40 31H11L0 26V21H38V19H0Z M54 0H67V11H91V0H104V31H91V20H67V31H54Z"/></svg>
+<span class="photo"><img src="/curls-2x.webp" alt="Curly-haired silhouette with cobalt highlights on vermilion" fetchpriority="high"></span>
+</a>
+<span class="after">a second-year B.Tech<br>student of AI and ML</span>
+<span class="under">at Jain (Deemed-to-be) University.</span>
 </div>
-<a class="caption left" href="#project-1"><small>P.01</small>Molevia AI</a>
-<a class="caption right" href="#project-2"><small>P.02</small>EZPark</a>
 </div>
-<div class="base">
-<span>My time (IST) <time></time></span>
-<a href="#intro">Pattambi, Kerala, IN &nbsp; ↓</a>
-<span>Your time <time></time></span>
+<div id="intro">
+<div class="initials"></div>
+<div><small>Info</small><p>I build software and study how computers see. I also carry a camera for the things I notice along the way.</p>
+</div>
+<div><small>Interests</small><p>Computer vision<br>Entrepreneurship<br>Photography</p></div>
+<a href="#about">More about →</a>
 </div>
 </section>
-<section id="intro"><p>I’m Safar, a first-year B.Tech student at Jain (Deemed-to-be) University. I study AI and machine learning, build software, and carry a camera for the things I notice along the way.</p></section>
 <section id="work"><div class="section-title"><h2>Work</h2><span>Public projects (<b class="work-count">07</b>)</span></div><div id="rows"></div></section>
-<section id="featured" aria-label="Featured projects"><div class="track"></div></section>
-<section id="about"><div class="section-title"><h2>About</h2><span>Pattambi, Kerala / IN</span></div>
-<div class="bio">
-<div><p>I’m from Pattambi, Kerala. I’m interested in computer vision and entrepreneurship. I like exploring how software can make complicated information easier to understand.</p>
+<dialog id="detail" aria-labelledby="case-name" data-lenis-prevent></dialog>
+<dialog id="about" aria-labelledby="about-title" data-lenis-prevent>
+<div class="sheet">
+<button autofocus aria-label="Close about">Close ×</button>
+<div class="panel-mark"></div>
+<div class="panel-signature">
+<span>Safar Hashim<br>from Pattambi, Kerala</span>
+<div class="about-print"><img src="/frame4.webp" alt=""></div>
+<span>Second-year B.Tech<br>AI &amp; ML student</span>
+<span>Jain (Deemed-to-be) University</span>
+</div>
+<div class="pair"><h2 id="about-title">About</h2><div>
+<p>I’m from Pattambi, Kerala. I’m interested in computer vision and entrepreneurship. I like exploring how software can make complicated information easier to understand.</p>
 <p>Away from the keyboard, I draw on paper and a tablet and photograph people, places and changing light.</p>
-</div><div><h3>Development</h3>Python, PyTorch, Flask, React, TypeScript, Kotlin, Java, Git
-<h3>Creative tools</h3>Procreate, Adobe Lightroom, Canva, DaVinci Resolve
-</div></div></section>
-<section id="contact"><h2>Let's talk</h2>
-<div class="links"><div><a id="mail" href="mailto:safarhashim7@gmail.com">safarhashim7@gmail.com</a> <button aria-live="polite">[Copy]</button></div>
-<a href="https://github.com/safarhashim007">GitHub ↗</a><a href="https://www.linkedin.com/in/muhammed-safar-h-52384b429">LinkedIn ↗</a></div>
-<footer><span>© Safar <span class="year"></span></span><a href="#top">Back to top ↑</a></footer></section>
+<a href="mailto:safarhashim7@gmail.com">safarhashim7@gmail.com</a>
+</div></div>
+<div class="landscape"><img src="/frame6.webp" alt=""></div>
+<div class="pair"><h3>Development</h3><p>Python, PyTorch, Flask, React, TypeScript, Kotlin, Java, Git</p></div>
+<div class="pair"><h3>Creative tools</h3><p>Procreate, Adobe Lightroom, Canva, DaVinci Resolve</p></div>
+<div class="pair"><h3>Contact</h3><div class="panel-links"><div class="panel-social"></div></div></div>
+</div></dialog>
+<section id="contact" aria-label="Contact">
+<div class="directory">
+<nav aria-label="Footer"><small>Nav.</small><a href="#top">Home</a><a href="#work">Projects (<span class="work-count"></span>)</a><a href="#about">About</a></nav>
+<div class="social"><small>Socials</small><a href="https://github.com/safarhashim007">GitHub</a> / <a href="https://www.linkedin.com/in/muhammed-safar-h-52384b429">LinkedIn</a></div>
+<div class="links"><small>Let's talk</small><a id="mail" href="mailto:safarhashim7@gmail.com">safarhashim7@gmail.com</a> <button aria-label="Copy email" aria-live="polite">[Copy]</button></div>
+<div class="clocks"><span>My time (IST) <time></time></span><span>Your time <time></time></span><span>© Safar <span class="year"></span></span></div></div>
+<div class="closing"><div class="stage"><canvas aria-hidden="true"></canvas>
+<a class="portrait" href="#top" aria-label="Back to top"><img src="/portrait.png" alt="Halftone portrait of Safar with yellow brush marks"></a>
+</div>
+</div>
+<a href="#top" class="endmark" aria-label="Back to top"></a></section>
 </main>
-<div id="cursor"></div>
+<svg class="filters" width="0" height="0" aria-hidden="true"><defs>
+<filter id="wake" x="-10%" y="-40%" width="120%" height="180%" color-interpolation-filters="sRGB">
+<feFlood flood-color="#808080" result="flat"/>
+<feImage width="184" height="184" result="lens"/>
+<feComposite in="lens" in2="flat" operator="over" result="field"/>
+<feDisplacementMap in="SourceGraphic" in2="field" xChannelSelector="R" yChannelSelector="G" scale="0"/>
+</filter>
+<filter id="melt" x="-15%" y="-40%" width="130%" height="180%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".008 .014" numOctaves="3" seed="13" result="noise"/>
+<feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+</defs></svg>
+<canvas id="trail" aria-hidden="true"></canvas>
 <script type="module" src="/main.js"></script>
 </body></html>
