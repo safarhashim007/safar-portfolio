@@ -77,7 +77,7 @@ export function surfaces(parent,images){
     const bounds=parent.getBoundingClientRect()
     if(w!==bounds.width||h!==bounds.height){
       w=bounds.width;h=bounds.height
-      renderer.setPixelRatio(Math.min(1.5,devicePixelRatio))
+      renderer.setPixelRatio(Math.min(1,devicePixelRatio))
       renderer.setSize(w,h,false)
       Object.assign(camera,{left:0,right:w,top:h,bottom:0,near:.1,far:10})
       camera.position.z=2

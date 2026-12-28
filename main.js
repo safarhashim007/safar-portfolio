@@ -26,7 +26,18 @@ const views=panels(()=>lenis)
 $('.endmark').append($('.photo-link svg').cloneNode(true))
 const about=$('#about')
 
-try{chain($('.stage'))}catch(error){console.warn(error)}
+function whenNear(element,initialize,margin){
+  const observer=new IntersectionObserver(entries=>{
+    if(!entries.some(entry=>entry.isIntersecting))return
+    observer.disconnect()
+    initialize()
+  },{rootMargin:margin})
+  observer.observe(element)
+  return ()=>observer.disconnect()
+}
+whenNear($('.stage'),()=>{
+  try{chain($('.stage'))}catch(error){console.warn(error)}
+},'350px')
 const times = ['Asia/Kolkata',undefined].map(timeZone=>new Intl.DateTimeFormat('en-GB',{timeZone,timeStyle:'medium'}))
 function tick(){
   const now = new Date()
@@ -109,7 +120,7 @@ mm.add(motion,()=>{
   footer.eventCallback('onUpdate',()=>{
     $('.endmark svg').style.filter=footer.progress()>.997?'none':'url(#melt)'
   })
-  return ()=>{returning?.progress(1);portrait?.dispose();$('.endmark svg').style.filter='';gsap.ticker.remove(frame);lenis.destroy();lenis=null;loader.hidden=true}
+  return ()=>{returning?.progress(1);portrait?.dispose();$('.endmark svg').style.filter='';gsap.ticker.remove(frame);lenis.destroy();lenis=null}
 })
 function navigate(id){
   const target=document.getElementById(id)
@@ -132,11 +143,15 @@ mm.add(motion+' and (hover:hover) and (pointer:fine) and (min-width:901px)',()=>
   return ()=>{stopHeat();stopPointer();stopTrail()}
 })
 mm.add(motion+' and (hover:hover) and (pointer:fine) and (min-width:901px)',()=>{
-  const posters=projects.map(p=>{
-    const img=new Image()
-    img.fetchPriority='low'
-    img.src=p.preview
-    return img
-  })
-  return ink(posters,all('.entry'))
+  let stopPreviews
+  const stopObserver=whenNear($('#work'),()=>{
+    const posters=projects.map(p=>{
+      const img=new Image()
+      img.fetchPriority='low'
+      img.src=p.preview
+      return img
+    })
+    stopPreviews=ink(posters,all('.entry'))
+  },'180px')
+  return ()=>{stopObserver();stopPreviews?.()}
 })

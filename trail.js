@@ -133,6 +133,7 @@ export function trail(canvas){
     frame=requestAnimationFrame(paint)
   }
   function move(e){
+    if(document.body.classList.contains('opening'))return
     const x=e.clientX/unit,y=e.clientY/unit,time=performance.now()
     if(last && time-last.time<120){
       const dx=x-last.x,dy=y-last.y

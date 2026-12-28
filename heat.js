@@ -120,6 +120,7 @@ export function thermalHover(){
     frame=requestAnimationFrame(paint)
   }
   function move(e){
+    if(document.body.classList.contains('opening'))return
     const {clientX:mx,clientY:my}=e
     const preview=document.querySelector('.preview.active')
     const bounds=preview?.getBoundingClientRect()

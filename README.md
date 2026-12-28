@@ -4,7 +4,7 @@ Use Node 22.12+ and run `npm ci`, then `npm run dev`. Run `npm run build` to pro
 
 ## Navigation
 
-The local Vite preview plays the intro on each reload at the top. Add ?intro=1 to replay it in a production build. The first visit scans the silhouette in thermal colors and settles it into the cover. Click, scroll or press a key to skip. Selecting the silhouette artwork takes you to the introduction. About opens over the current position. Close with the button, Escape or the surrounding backdrop.
+The thermal intro plays when the page opens at the top and reduced motion is disabled. Click, scroll or press a key to skip. Selecting the silhouette artwork takes you to the introduction. About opens over the current position. Close with the button, Escape or the surrounding backdrop.
 
 The seven project codes open individual views. The smaller project labels are direct GitHub links. Each project URL uses a hash such as `#work/molevia-ai` so no server rewrite is necessary. The desktop left column scrolls while the right stays in place. Narrow views use one flow. Use Next to browse, or the return control, Escape or browser Back to return to the corresponding index row. The two featured entries include the full case studies.
 
