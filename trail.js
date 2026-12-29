@@ -132,46 +132,54 @@ export function trail(canvas){
     heatNext=oldHeat;uNext=oldU;vNext=oldV
     frame=requestAnimationFrame(paint)
   }
-  function move(e){
-    if(document.body.classList.contains('opening'))return
+  function move(e,fresh=false){
+    if(e.pointerType==='touch'||document.body.classList.contains('opening'))return
     const x=e.clientX/unit,y=e.clientY/unit,time=performance.now()
-    if(last && time-last.time<120){
-      const dx=x-last.x,dy=y-last.y
-      const length=Math.hypot(dx,dy)
-      if(!length)return
-      const steps=Math.ceil(length/2)
-      const speed=Math.min(1,length*unit/Math.max(4,time-last.time)/1.8)
-      const r=9+speed*7
-      const strength=(1.28+1.2*speed)/(r*steps)
-      for(let n=1;n<=steps;n++){
-        const cx=last.x+dx*n/steps,cy=last.y+dy*n/steps
-        distance+=length/steps
-        // Vary the direction of the impulse along the stroke to shed eddies
-        // even on long straight sweeps.
-        const phase=distance*.149+1.7*Math.sin(distance*.033)
-        const side=1.18*Math.sin(phase)+.86*Math.sin(distance*.072)+.63*Math.sin(distance*.306)
-        for(let j=Math.max(1,Math.floor(cy-r));j<Math.min(h-1,cy+r);j++){
-          for(let i=Math.max(1,Math.floor(cx-r));i<Math.min(w-1,cx+r);i++){
-            const d=((cx-i)**2+(cy-j)**2)/(r*r)
-            if(d>=1)continue
-            const k=j*w+i
-            const edge=(1-d)**2
-            heat[k]=Math.max(heat[k],edge*.32+edge**6*.68)
-            const force=edge*strength
-            u[k]=u[k]*(1-force*length*.25)+(dx-dy*side)*force
-            v[k]=v[k]*(1-force*length*.25)+(dy+dx*side)*force
-          }
+    // Start a fresh spot after a pause without bridging distant positions.
+    if(fresh || !last || time-last.time>=120)last={x,y,time}
+    const dx=x-last.x,dy=y-last.y
+    const length=Math.hypot(dx,dy)
+    const steps=Math.max(1,Math.ceil(length/2))
+    const speed=Math.min(1,length*unit/Math.max(4,time-last.time)/1.8)
+    const r=9+speed*7
+    const strength=(1.28+1.2*speed)/(r*steps)
+    for(let n=1;n<=steps;n++){
+      const cx=last.x+dx*n/steps,cy=last.y+dy*n/steps
+      distance+=length/steps
+      // Vary the direction of the impulse along the stroke to shed eddies
+      // even on long straight sweeps.
+      const phase=distance*.149+1.7*Math.sin(distance*.033)
+      const side=1.18*Math.sin(phase)+.86*Math.sin(distance*.072)+.63*Math.sin(distance*.306)
+      for(let j=Math.max(1,Math.floor(cy-r));j<Math.min(h-1,cy+r);j++){
+        for(let i=Math.max(1,Math.floor(cx-r));i<Math.min(w-1,cx+r);i++){
+          const d=((cx-i)**2+(cy-j)**2)/(r*r)
+          if(d>=1)continue
+          const k=j*w+i
+          const edge=(1-d)**2
+          heat[k]=Math.max(heat[k],edge*.32+edge**6*.68)
+          const force=edge*strength
+          u[k]=u[k]*(1-force*length*.25)+(dx-dy*side)*force
+          v[k]=v[k]*(1-force*length*.25)+(dy+dx*side)*force
         }
       }
-      if(!frame){lastTime=time;frame=requestAnimationFrame(paint)}
     }
+    if(!frame){lastTime=time;frame=requestAnimationFrame(paint)}
     last={x,y,time}
   }
+  // Native scrolling cancels pointermove. Passive touch events keep tracking it.
+  function touch(event){
+    if(event.touches.length!==1)return
+    move(event.touches[0],event.type==='touchstart')
+  }
   size()
+  window.addEventListener('touchstart',touch,{passive:true})
+  window.addEventListener('touchmove',touch,{passive:true})
   window.addEventListener('resize',size)
   window.addEventListener('pointermove',move)
   return ()=>{
     cancelAnimationFrame(frame)
+    window.removeEventListener('touchstart',touch)
+    window.removeEventListener('touchmove',touch)
     window.removeEventListener('resize',size)
     window.removeEventListener('pointermove',move)
     ctx.clearRect(0,0,w,h)

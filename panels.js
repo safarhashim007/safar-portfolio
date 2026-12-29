@@ -5,6 +5,7 @@ import projects from './projects'
 const $=s=>document.querySelector(s)
 const motion=()=>matchMedia('(prefers-reduced-motion:no-preference)').matches
 const initials=['MA','EZ','CH','KF','PE','SG','ET']
+const categories=['Research','Software','Vision','Systems','Java','Python','Python']
 const paths=projects.map(p=>'#work/'+p.name.toLowerCase().replaceAll(' ','-'))
 const code=i=>String(i+1).padStart(2,'0')
 const caption=(label,value)=>`<span><small>${label}</small>${value}</span>`
@@ -24,9 +25,11 @@ export function panels(getScroll){
   projects.forEach((p,i)=>{
     entries.insertAdjacentHTML('beforeend',`<div class="entry">
       <a class="row" href="${paths[i]}" aria-label="P.${code(i)} ${p.name} — ${p.title}" aria-haspopup="dialog">
-      ${badge(i)}
-      <svg viewBox="0 0 110 48" aria-hidden="true"><path d="M0 24H103M82 2Q87 17 104 24Q87 31 82 46" fill="none" stroke="currentColor" stroke-width="8"/></svg></a>
-      ${facts(p,`<div><a class="repository" href="${p.repo}" aria-label="View ${p.name} on GitHub">Project ${code(i)} ↗</a>${p.featured?'<b>Featured</b>':''}</div>`)}
+        <span class="index-number" aria-hidden="true">${code(i)}</span>
+        <span class="index-name">${p.name}</span>
+        <span class="index-type">${categories[i]}</span>
+        <span class="index-arrow" aria-hidden="true">↗</span>
+      </a>
     </div>`)
   })
   const rows=[...entries.querySelectorAll('.row')]

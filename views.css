@@ -11,7 +11,6 @@
 .repository{display:inline-block;padding:10px 0}
 .facts b{margin-left:1em;color:var(--accent)}
 .row span{pointer-events:none}
-#rows .row svg{width:10.9%;right:.32%}
 body:has(dialog[open]){overflow:hidden}
 body.viewing .preview{visibility:hidden}
 dialog{max-width:none;max-height:none;position:fixed;inset:0;border:0;width:100%;height:100dvh;margin:0;overscroll-behavior:contain}
@@ -131,4 +130,50 @@ dialog::backdrop{background:transparent}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .landscape svg{transition:transform .5s,filter .4s}
  .landscape:hover svg{transform:scaleX(1.28);filter:drop-shadow(0 2px 0 #ccc) drop-shadow(0 5px 2px #000)}
+}
+
+/* Work index. Each row contains its own clipped poster reveal. */
+#rows .entry{position:relative;isolation:isolate;overflow:clip}
+#rows .row{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:clamp(32px,6vw,92px) minmax(0,1fr) clamp(64px,12vw,180px) auto;
+  gap:clamp(6px,1.4vw,24px);
+  min-height:clamp(66px,10vw,145px);
+  height:auto;
+  padding:16px 4px;
+}
+#rows .row span{margin:0;padding:0;transform:none}
+.index-number,.index-type,.index-arrow{
+  font:400 clamp(11px,1.05vw,16px)/1.15 'Geist Mono',monospace;
+  letter-spacing:.015em;
+  text-transform:uppercase;
+}
+.index-name{
+  font:800 clamp(27px,5vw,84px)/.94 var(--display);
+  letter-spacing:-.01em;
+  text-transform:uppercase;
+}
+#rows .entry .preview{
+  position:absolute;
+  inset:50% 15% auto auto;
+  margin:0;
+  width:clamp(120px,22vw,370px);
+  height:auto;
+  aspect-ratio:3/4;
+  translate:0 -50%;
+  z-index:0;
+}
+#rows .entry .preview::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:rgb(255 255 255 / .55);
+}
+@media (hover:hover) and (pointer:fine) and (min-width:901px) and (prefers-reduced-motion:no-preference){
+  #rows .row .index-name{transition:transform .32s cubic-bezier(.2,.7,.3,1)}
+  #rows .row:hover .index-name{transform:skewX(-5deg) translateX(5px)}
+  #rows .row:hover .index-arrow{color:var(--accent)}
 }

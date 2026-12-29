@@ -138,9 +138,21 @@ all('a[href^="#"]').forEach(a=>a.onclick=e=>{
   navigate(a.hash.slice(1))
 })
 window.addEventListener('load',()=>{ScrollTrigger.refresh();if(location.hash.startsWith('#work/'))views.route();else if(location.hash)navigate(location.hash.slice(1))})
+mm.add(motion,()=>trail($('#trail')))
+mm.add('(max-width:900px)',()=>{
+  const header=$('header')
+  const syncBrand=()=>header.classList.toggle('in-hero',
+    scrollY>mast.offsetHeight+24 && $('#work').getBoundingClientRect().top>54)
+  syncBrand()
+  window.addEventListener('scroll',syncBrand,{passive:true})
+  return ()=>{
+    window.removeEventListener('scroll',syncBrand)
+    header.classList.remove('in-hero')
+  }
+})
 mm.add(motion+' and (hover:hover) and (pointer:fine) and (min-width:901px)',()=>{
-  const stopHeat=thermalHover(),stopTrail=trail($('#trail')),stopPointer=pointer()
-  return ()=>{stopHeat();stopPointer();stopTrail()}
+  const stopHeat=thermalHover(),stopPointer=pointer()
+  return ()=>{stopHeat();stopPointer()}
 })
 mm.add(motion+' and (hover:hover) and (pointer:fine) and (min-width:901px)',()=>{
   let stopPreviews

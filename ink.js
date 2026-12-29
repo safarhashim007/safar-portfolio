@@ -2,13 +2,13 @@ import gsap from 'gsap'
 import {heatWave,prepare} from './heat'
 
 export function ink(images,rows){
-  const previews=images.map(img=>{
+  const previews=images.map((img,index)=>{
     const box=document.createElement('div')
     box.className='preview'
     box.setAttribute('aria-hidden','true')
     prepare(img)
     box.append(img)
-    document.body.append(box)
+    rows[index].append(box)
     return box
   })
   let active=-1,mouse,request,stopWave
