@@ -1,3 +1,4 @@
+import {stationery} from './stationery'
 import {heatWave} from './heat'
 import gsap from 'gsap'
 import projects from './projects'
@@ -28,6 +29,7 @@ export function panels(getScroll){
         <svg class="folder-edge" viewBox="0 0 500 60" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 60C54 60 29 0 84 0H416C471 0 446 60 500 60Z"/>
         </svg>
+        ${stationery(p.name)}
         <span class="index-number" aria-hidden="true">${code(i)}</span>
         <span class="folder-title">
           <span class="index-name">${p.name}</span>
@@ -99,11 +101,17 @@ export function panels(getScroll){
     }else{
       const y=rows[i].getBoundingClientRect().top-parseFloat(getComputedStyle(detail).paddingTop)
       const head=$('.project-fixed')
-      animation.fromTo(node,{opacity:0},{opacity:1,duration:.38},0)
+      const print=rows[i].querySelector('.folder-print').getBoundingClientRect()
+      const xOrigin=print.left+print.width/2
+      const yOrigin=print.top+print.height/2
+      const origin=yOrigin>0 && yOrigin<innerHeight ? xOrigin+'px '+yOrigin+'px' : '50% 50%'
+      animation.fromTo(node,{clipPath:'circle(0% at '+origin+')'},
+        {clipPath:'circle(150% at '+origin+')',duration:.68,ease:'power3.inOut',clearProps:'clipPath'},0)
         .call(()=>{stopWave=heatWave(detail.querySelector('figure'),projects[i].preview)},[],.52)
         .call(()=>align(i),[],.38)
         .fromTo(head,{y:Math.max(-innerHeight,Math.min(innerHeight,y))},{y:0,duration:.46,ease:'power3.inOut'},0)
-        .fromTo($('.project-reel'),{y:innerHeight*.65},{y:0,duration:1.02,ease:'power3.out'},.39)
+        .fromTo($('.project-reel'),{y:innerHeight*.55,rotation:-7,scale:.74,transformOrigin:'top center'},
+          {y:0,rotation:0,scale:1,duration:.85,ease:'power3.out'},.27)
         .fromTo($('.project-info'),{opacity:0,y:16},{opacity:1,y:0,duration:.5},.48)
     }
   }

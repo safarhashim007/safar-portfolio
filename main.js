@@ -1,3 +1,4 @@
+import {animateFolders} from './motion'
 import {thermalHover} from './heat'
 import {pointer} from './pointer'
 import {panels} from './panels'
@@ -98,7 +99,9 @@ mm.add(motion,()=>{
   const rise=()=>photo.offsetTop+photo.offsetParent.offsetTop
   const zoom=()=>Math.max(innerWidth/photo.offsetWidth,innerHeight/photo.offsetHeight)
   story.to('.cover-head',{y:()=>-innerHeight,duration:1},0)
-    .to('.photo-link .monogram',{y:()=>-innerHeight,duration:.85},0)
+    .to('.mast',{skewX:-12,scaleX:1.14,transformOrigin:'left bottom',duration:.48,ease:'power1.out'},0)
+    .to('.sub nav a,.edition',{yPercent:-110,rotation:-8,stagger:.027,duration:.28},.035)
+    .to('.photo-link .monogram',{y:()=>-innerHeight,rotation:12,scale:1.55,duration:.85},0)
     .to(photo,{y:()=>innerHeight*.35-rise(),scale:()=>innerWidth*.56/photo.offsetWidth,duration:.73,ease:'power1.inOut'},0)
     .to(photo,{y:()=>Math.min(0,innerHeight-photo.offsetHeight*zoom())*.21-rise(),scale:()=>zoom()*.982,duration:.5,ease:'sine.inOut'},.73)
     .to(warp,{amount:1,duration:.84,ease:'sine.inOut'},0)
@@ -108,11 +111,12 @@ mm.add(motion,()=>{
     .fromTo('#intro .initials,#intro a',{opacity:0},{opacity:1,duration:.09},1.34)
     .to(warp,{scale:1.06,duration:.87},1.25)
     .to('.photo img',{scale:1.06,duration:.87},1.25)
+  animateFolders()
   const footer=gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top 96%',end:'bottom bottom',scrub:true}})
   footer.fromTo('.endmark svg',{scaleY:.5,yPercent:-73,transformOrigin:'center'},{scaleY:1.07,yPercent:-4,duration:.75,ease:'power2.out'},0)
     .to('.endmark svg',{scaleY:1,yPercent:0,duration:.25,ease:'sine.out'},.75)
     .fromTo('#melt feDisplacementMap',{attr:{scale:170}},{attr:{scale:0},duration:.93,ease:'power2.out'},0)
-    .from('.stage',{opacity:0,y:42,duration:.48,ease:'power2.out'},.41)
+    .from('.stage',{opacity:0,yPercent:-45,rotation:-26,scale:.6,transformOrigin:'50% 5%',duration:.68,ease:'back.out(1.6)'},.29)
   gsap.from('.directory>*',{opacity:0,y:8,duration:.41,delay:.14,stagger:.024,scrollTrigger:{
     trigger:'#contact',start:'top 3%',end:'max',toggleActions:'play none none reverse'
   }})
