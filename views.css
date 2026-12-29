@@ -132,8 +132,9 @@ dialog::backdrop{background:transparent}
  .landscape:hover svg{transform:scaleX(1.28);filter:drop-shadow(0 2px 0 #ccc) drop-shadow(0 5px 2px #000)}
 }
 
-/* Work index. Each row contains its own clipped poster reveal. */
-#rows .entry{position:relative;isolation:isolate;overflow:clip}
+/* Keep poster previews above the Work background and below its text. */
+#rows{isolation:isolate}
+#rows .entry{position:relative}
 #rows .row{
   position:relative;
   z-index:1;
@@ -156,13 +157,12 @@ dialog::backdrop{background:transparent}
   text-transform:uppercase;
 }
 #rows .entry .preview{
-  position:absolute;
-  inset:50% 15% auto auto;
+  position:fixed;
+  inset:0 17% auto auto;
   margin:0;
-  width:clamp(120px,22vw,370px);
+  width:min(24vw,54dvh,370px);
   height:auto;
   aspect-ratio:3/4;
-  translate:0 -50%;
   z-index:0;
 }
 #rows .entry .preview::after{
@@ -170,7 +170,7 @@ dialog::backdrop{background:transparent}
   position:absolute;
   inset:0;
   z-index:1;
-  background:rgb(255 255 255 / .55);
+  background:rgb(255 255 255 / .23);
 }
 @media (hover:hover) and (pointer:fine) and (min-width:901px) and (prefers-reduced-motion:no-preference){
   #rows .row .index-name{transition:transform .32s cubic-bezier(.2,.7,.3,1)}

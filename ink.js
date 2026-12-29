@@ -30,13 +30,23 @@ export function ink(images,rows){
   }
   function check(){
     request=0
-    if(mouse)switchTo(rows.indexOf(document.elementFromPoint(mouse.x,mouse.y)?.closest('.entry')))
+    if(!mouse)return
+    const index=rows.indexOf(document.elementFromPoint(mouse.x,mouse.y)?.closest('.entry'))
+    if(index>=0){
+      const row=rows[index].getBoundingClientRect()
+      const box=previews[index]
+      const height=box.offsetHeight
+      const top=gsap.utils.clamp(24,innerHeight-height-24,row.top+(row.height-height)/2)
+      box.style.top=top+'px'
+    }
+    switchTo(index)
   }
   function schedule(){if(!request)request=requestAnimationFrame(check)}
   function move(e){mouse={x:e.clientX,y:e.clientY};schedule()}
   function leave(){mouse=null;switchTo(-1)}
   window.addEventListener('pointermove',move)
   window.addEventListener('scroll',schedule,{passive:true})
+  window.addEventListener('resize',schedule)
   document.addEventListener('mouseleave',leave)
   window.addEventListener('blur',leave)
   return ()=>{
@@ -44,6 +54,7 @@ export function ink(images,rows){
     cancelAnimationFrame(request)
     window.removeEventListener('pointermove',move)
     window.removeEventListener('scroll',schedule)
+    window.removeEventListener('resize',schedule)
     document.removeEventListener('mouseleave',leave)
     window.removeEventListener('blur',leave)
     gsap.killTweensOf(previews)
