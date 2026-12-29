@@ -25,8 +25,7 @@ time{margin-left:10px}
 h2{padding:4vw 0 3vw}
 .section-title{align-items:baseline}
 .section-title span{text-align:right}
-.entry,h3{border-top:1px solid}
-#rows{border-bottom:1px solid}
+h3{border-top:1px solid}
 @media(hover:hover) and (pointer:fine){
 a:hover,button:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px;text-decoration-thickness:2px}
 .row:hover{text-decoration:none}
@@ -64,11 +63,7 @@ h1{line-height:1;width:max-content}
 .monogram{margin-bottom:.33em}
 .photo{aspect-ratio:5/6;overflow:hidden;background:#191919;transform-origin:50% 65%}
 .photo img{height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.04);transform-origin:center}
-#work{background:white;color:black}
 body{background:white}
-#work{padding-top:var(--pad)}
-#work .section-title{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
-#work h2{font-size:1px;padding:0}
 .row{display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;font:800 19.5vw/.86 var(--display);letter-spacing:-.005em;padding:0 0 .07em}
 .row span{margin-left:-.025em;transform:translateY(-.025em)}
 .row svg{position:absolute;width:11%;right:.4%}
@@ -127,7 +122,6 @@ h2{font-family:var(--display);font-weight:800}
 .row{height:16vw;padding:0}
 .row span+span{padding-left:calc(var(--pad)/2)}
 .row svg{stroke-width:6}
-.preview{position:fixed;pointer-events:none;z-index:4;width:min(22.22vw,60svh);aspect-ratio:3/4;height:min(29.62667vw,80svh);inset:0;margin:auto;opacity:0}
 @media(hover:hover) and (pointer:fine) and (min-width:901px){
 }
 @media(prefers-reduced-motion:no-preference){
@@ -190,8 +184,6 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:25;opa
 .percent{font-variant-numeric:tabular-nums}
 .ember{position:absolute;inset:0;color:#fb3f0f;text-shadow:0 0 .055em #ff6900}
 
-.preview img{display:block;width:100%;height:100%}
-.preview.active{z-index:5}
 .about-print,.project-reel figure{position:relative}
 .heat-wave,.heat-lens{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:cover}
 .heat-lens{opacity:0;mask-image:radial-gradient(circle min(160px,15vw) at var(--x) var(--y),#000 12%,transparent 100%)}

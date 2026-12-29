@@ -12,7 +12,6 @@
 .facts b{margin-left:1em;color:var(--accent)}
 .row span{pointer-events:none}
 body:has(dialog[open]){overflow:hidden}
-body.viewing .preview{visibility:hidden}
 dialog{max-width:none;max-height:none;position:fixed;inset:0;border:0;width:100%;height:100dvh;margin:0;overscroll-behavior:contain}
 dialog::backdrop{background:transparent}
 #detail{--gap:var(--pad);padding:var(--gap);background:#000;color:white;overflow:hidden;isolation:isolate}
@@ -132,42 +131,88 @@ dialog::backdrop{background:transparent}
  .landscape:hover svg{transform:scaleX(1.28);filter:drop-shadow(0 2px 0 #ccc) drop-shadow(0 5px 2px #000)}
 }
 
-/* Keep poster previews in a stable viewport position as work rows scroll. */
-#rows{isolation:isolate}
-#rows .entry{position:relative}
-#rows .row{
+/* Alternating project folders */
+#work{
+  --pitch:10vw;
+  --lip:6vw;
+  padding:0;
+  background:#f5f4f2;
+  color:#101010;
+  overflow:clip;
+}
+#work .section-title{
+  padding:2vw 6.4vw;
+  border-bottom:1px solid;
+  align-items:center;
+}
+#work h2{font:400 clamp(24px,2.6vw,52px)/1 'Geist Mono',monospace;padding:0}
+#work .section-title span{font-size:clamp(12px,1vw,20px);letter-spacing:.08em}
+#rows{padding-top:6vw;isolation:isolate}
+#rows .entry{
+  --folder:#ff804e;
+  --start:4%;
   position:relative;
-  z-index:1;
-  display:grid;
-  grid-template-columns:clamp(32px,6vw,92px) minmax(0,1fr) clamp(64px,12vw,180px) auto;
-  gap:clamp(6px,1.4vw,24px);
-  min-height:clamp(66px,10vw,145px);
-  height:auto;
-  padding:16px 4px;
+  height:var(--pitch);
+  background:var(--folder);
+  top:var(--lip);
 }
-#rows .row span{margin:0;padding:0;transform:none}
-.index-number,.index-type,.index-arrow{
-  font:400 clamp(11px,1.05vw,16px)/1.15 'Geist Mono',monospace;
-  letter-spacing:.015em;
-  text-transform:uppercase;
+#rows .entry:nth-child(even){--start:46%}
+#rows .entry:nth-child(2){--folder:#fff4b6}
+#rows .entry:nth-child(3){--folder:#cbe5ef}
+#rows .entry:nth-child(4){--folder:#ffd9eb}
+#rows .entry:nth-child(5){--folder:#c7efaa}
+#rows .entry:nth-child(6){--folder:#c9c2ff}
+#rows .entry:last-child{--folder:#ff804e;height:calc(var(--pitch) + var(--lip) + 3vw)}
+#rows .row{
+  position:absolute;
+  top:calc(-1 * var(--lip));
+  left:var(--start);
+  width:50%;
+  height:calc(var(--pitch) + var(--lip));
+  display:flex;
+  gap:1.6vw;
+  padding:0 0 0 6.5vw;
+  font:400 3.45vw/1 'Geist Mono',monospace;
+  letter-spacing:-.06em;
+  font-variant-numeric:slashed-zero;
 }
-.index-name{
-  font:800 clamp(27px,5vw,84px)/.94 var(--display);
-  letter-spacing:-.01em;
-  text-transform:uppercase;
+#rows .row span{padding:0;transform:none}
+#rows .folder-edge{transform:none;position:absolute;left:0;top:0;width:100%;height:calc(var(--lip) + 1px);fill:var(--folder)}
+.index-number,.folder-title{position:relative;z-index:1}
+#rows .index-number{align-self:flex-start;margin-top:4.15vw}
+.folder-title{width:24vw;display:flex;flex-direction:column;gap:1vw;margin-top:-1.4vw}
+.index-type{font:400 1vw/1 'Geist Mono',monospace;letter-spacing:.08em}
+.entry:nth-child(n+5) .index-name{font-size:2.32vw;letter-spacing:-.05em}
+#rows .folder-print{
+  position:absolute;
+  top:1.35vw;
+  right:7.3vw;
+  width:8.6vw;
+  pointer-events:auto;
+  rotate:4deg;
+  box-shadow:0 2px 5px #0002;
 }
-#rows .entry .preview{
-  inset:0;
-  width:min(22vw,42dvh,370px);
-  height:auto;
-  max-height:56dvh;
-  z-index:3;
+#rows .entry:nth-child(even) .folder-print{rotate:-5deg}
+.folder-print img{display:block;width:100%;height:auto}
+#rows .folder-print .clip{
+  position:absolute;width:21%;left:7%;top:-8%;rotate:-19deg;
+  stroke:#99988d;stroke-width:2.5;filter:drop-shadow(1px 1px 0 white) drop-shadow(1px 1px 1px #0005)
 }
-#rows .entry .preview.active{z-index:4}
-#rows.has-preview .entry:not(.preview-selected) .row{color:#686868}
-
-@media (hover:hover) and (pointer:fine) and (min-width:901px) and (prefers-reduced-motion:no-preference){
-  #rows .row .index-name{transition:transform .32s cubic-bezier(.2,.7,.3,1)}
-  #rows .row:hover .index-name{transform:skewX(-5deg) translateX(5px)}
-  #rows .row:hover .index-arrow{color:var(--accent)}
+#rows .row:focus-visible{outline-offset:-5px;z-index:2}
+@media(prefers-reduced-motion:no-preference){
+  #rows .folder-print{transition:transform .4s,rotate .4s}
+  #rows .row:is(:hover,:focus-visible) .folder-print{rotate:0deg;transform:translateY(-.8vw) scale(1.08)}
+}
+@media(max-width:760px){
+  #work{--pitch:32vw;--lip:8vw}
+  #work .section-title{padding:24px 5vw}
+  #rows{padding-top:10vw}
+  #rows .entry{--start:0%}
+  #rows .entry:nth-child(even){--start:6%}
+  #rows .row{width:94%;font-size:5.8vw;padding-left:6vw;gap:3vw}
+  #rows .index-number{margin-top:12vw}
+  .folder-title{width:46vw;gap:3vw;margin-top:-2vw}
+  .entry:nth-child(n+5) .index-name{font-size:4.5vw}
+  .index-type{font-size:clamp(10px,2.4vw,15px)}
+  #rows .folder-print{width:18vw;right:8vw;top:5vw}
 }

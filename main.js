@@ -1,7 +1,6 @@
 import {thermalHover} from './heat'
 import {pointer} from './pointer'
 import {panels} from './panels'
-import {ink} from './ink'
 import {surfaces} from './surfaces'
 import {trail} from './trail.js'
 import {openCover,replay} from './opening.js'
@@ -153,17 +152,4 @@ mm.add('(max-width:900px)',()=>{
 mm.add(motion+' and (hover:hover) and (pointer:fine) and (min-width:901px)',()=>{
   const stopHeat=thermalHover(),stopPointer=pointer()
   return ()=>{stopHeat();stopPointer()}
-})
-mm.add(motion+' and (hover:hover) and (pointer:fine) and (min-width:901px)',()=>{
-  let stopPreviews
-  const stopObserver=whenNear($('#work'),()=>{
-    const posters=projects.map(p=>{
-      const img=new Image()
-      img.fetchPriority='low'
-      img.src=p.preview
-      return img
-    })
-    stopPreviews=ink(posters,all('.entry'))
-  },'180px')
-  return ()=>{stopObserver();stopPreviews?.()}
 })

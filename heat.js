@@ -122,11 +122,7 @@ export function thermalHover(){
   function move(e){
     if(document.body.classList.contains('opening'))return
     const {clientX:mx,clientY:my}=e
-    const preview=document.querySelector('.preview.active')
-    const bounds=preview?.getBoundingClientRect()
-    const inPrint=bounds && !document.body.classList.contains('viewing') &&
-      mx>=bounds.left && mx<=bounds.right && my>=bounds.top && my<=bounds.bottom
-    const next=inPrint?preview:e.target.closest('.photo,.about-print,.landscape,.project-reel figure')
+    const next=e.target.closest('.photo,.about-print,.landscape,.project-reel figure,.folder-print')
     if(!next || next.querySelector('.mapped'))return
     x=e.clientX;y=e.clientY
     if(next!==box){

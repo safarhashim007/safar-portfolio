@@ -25,10 +25,20 @@ export function panels(getScroll){
   projects.forEach((p,i)=>{
     entries.insertAdjacentHTML('beforeend',`<div class="entry">
       <a class="row" href="${paths[i]}" aria-label="P.${code(i)} ${p.name} — ${p.title}" aria-haspopup="dialog">
+        <svg class="folder-edge" viewBox="0 0 500 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 60C54 60 29 0 84 0H416C471 0 446 60 500 60Z"/>
+        </svg>
         <span class="index-number" aria-hidden="true">${code(i)}</span>
-        <span class="index-name">${p.name}</span>
-        <span class="index-type">${categories[i]}</span>
-        <span class="index-arrow" aria-hidden="true">↗</span>
+        <span class="folder-title">
+          <span class="index-name">${p.name}</span>
+          <span class="index-type">${categories[i]} &nbsp; ↗</span>
+        </span>
+        <span class="folder-print">
+          <img src="${p.preview}" alt="" width="600" height="800" loading="lazy" decoding="async">
+          <svg class="clip" viewBox="0 0 34 74" fill="none" stroke-linecap="round" aria-hidden="true">
+            <path d="M25 42V14a11 11 0 0 0-22 0v43a14 14 0 0 0 28 0V22a8 8 0 0 0-16 0v33"/>
+          </svg>
+        </span>
       </a>
     </div>`)
   })
