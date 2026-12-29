@@ -104,6 +104,18 @@ h2{font-family:var(--display);font-weight:800}
 
 .photo{transform-origin:50% 0}
 #intro{display:grid;grid-template-columns:1fr auto;align-items:center;color:white;text-shadow:0 1px 3px #000,0 0 6px #000,0 0 2px #000;font:800 clamp(13px,.903vw,22px)/1.12 var(--display);text-transform:uppercase;z-index:3}
+.intro-bio{
+  grid-column:1/-1;
+  justify-self:center;
+  max-width:min(22ch,90%);
+  margin-top:clamp(16px,4svh,60px);
+  font-size:clamp(24px,min(4.2vw,7svh),96px);
+  line-height:1.02;
+  letter-spacing:-.015em;
+  text-align:center;
+  text-wrap:balance;
+}
+.intro-bio span{display:block}
 .initials svg{width:4.5vw;filter:drop-shadow(0 1px 3px #000)}
 #intro a{justify-self:end;padding:10px 0}
 @media(max-width:900px){

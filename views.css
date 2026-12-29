@@ -171,12 +171,22 @@ dialog::backdrop{background:transparent}
   height:calc(var(--pitch) + var(--lip));
   display:flex;
   gap:1.6vw;
-  padding:0 0 0 6.5vw;
+  padding:0;
   font:400 3.45vw/1 'Geist Mono',monospace;
   letter-spacing:-.06em;
   font-variant-numeric:slashed-zero;
 }
 #rows .row span{padding:0;transform:none}
+#rows .row .folder-content{
+  display:flex;
+  align-items:center;
+  gap:inherit;
+  position:relative;
+  width:100%;
+  height:100%;
+  padding-left:6.5vw;
+  transform-origin:50% 0;
+}
 #rows .folder-edge{transform:none;position:absolute;left:0;top:0;width:100%;height:calc(var(--lip) + 1px);fill:var(--folder)}
 .index-number,.folder-title{position:relative;z-index:1}
 #rows .index-number{align-self:flex-start;margin-top:4.15vw}
@@ -209,7 +219,8 @@ dialog::backdrop{background:transparent}
   #rows{padding-top:10vw}
   #rows .entry{--start:0%}
   #rows .entry:nth-child(even){--start:6%}
-  #rows .row{width:94%;font-size:5.8vw;padding-left:6vw;gap:3vw}
+  #rows .row{width:94%;font-size:5.8vw;gap:3vw}
+  #rows .row .folder-content{padding-left:6vw}
   #rows .index-number{margin-top:12vw}
   .folder-title{width:46vw;gap:3vw;margin-top:-2vw}
   .entry:nth-child(n+5) .index-name{font-size:4.5vw}
@@ -285,7 +296,9 @@ dialog::backdrop{background:transparent}
 @media(max-width:760px){
   #work{--pitch:41vw}
   #rows .row{height:39vw}
-  #rows .entry .row .decal{width:13vw;left:auto;right:3vw;top:27.5vw}
+  #rows .entry .row .decal{width:13vw;left:auto;right:3vw;top:27.5vw;
+    translate:calc(var(--fold,0) * 10vw) calc(var(--fold,0) * -17vw);
+  }
   #rows .entry .row .scribble{
     left:18vw;
     top:34.5vw;

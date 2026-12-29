@@ -29,6 +29,7 @@ export function panels(getScroll){
         <svg class="folder-edge" viewBox="0 0 500 60" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 60C54 60 29 0 84 0H416C471 0 446 60 500 60Z"/>
         </svg>
+        <span class="folder-content">
         ${stationery(p.name)}
         <span class="index-number" aria-hidden="true">${code(i)}</span>
         <span class="folder-title">
@@ -40,6 +41,7 @@ export function panels(getScroll){
           <svg class="clip" viewBox="0 0 34 74" fill="none" stroke-linecap="round" aria-hidden="true">
             <path d="M25 42V14a11 11 0 0 0-22 0v43a14 14 0 0 0 28 0V22a8 8 0 0 0-16 0v33"/>
           </svg>
+        </span>
         </span>
       </a>
     </div>`)
@@ -90,10 +92,7 @@ export function panels(getScroll){
     node.scrollTop=0
     if(node===about)$('.sheet').scrollTop=0
     node.querySelector('button').focus({preventScroll:true})
-    if(!motion()){
-      if(i>=0)align(i)
-      return
-    }
+    if(!motion())return
     animation=gsap.timeline()
     if(node===about){
       animation.fromTo(node,{'--dim':0},{'--dim':.66,duration:.62},0)
@@ -108,7 +107,6 @@ export function panels(getScroll){
       animation.fromTo(node,{clipPath:'circle(0% at '+origin+')'},
         {clipPath:'circle(150% at '+origin+')',duration:.68,ease:'power3.inOut',clearProps:'clipPath'},0)
         .call(()=>{stopWave=heatWave(detail.querySelector('figure'),projects[i].preview)},[],.52)
-        .call(()=>align(i),[],.38)
         .fromTo(head,{y:Math.max(-innerHeight,Math.min(innerHeight,y))},{y:0,duration:.46,ease:'power3.inOut'},0)
         .fromTo($('.project-reel'),{y:innerHeight*.55,rotation:-7,scale:.74,transformOrigin:'top center'},
           {y:0,rotation:0,scale:1,duration:.85,ease:'power3.out'},.27)
@@ -131,7 +129,6 @@ export function panels(getScroll){
     const node=current
     if(node===detail){
       trigger=rows[selected]
-      align(selected)
     }
     function finish(){
       document.body.append(trail)

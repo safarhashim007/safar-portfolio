@@ -109,9 +109,10 @@ mm.add(motion,()=>{
     .to(photo,{scale:()=>zoom()*1.025,y:()=>-rise()-(photo.offsetHeight*zoom()*1.025-innerHeight)*.22,duration:.67,ease:'power2.out'},1.23)
     .set('#intro',{autoAlpha:1},1.34)
     .fromTo('#intro .initials,#intro a',{opacity:0},{opacity:1,duration:.09},1.34)
+    .fromTo('.intro-bio',{opacity:0,y:24},{opacity:1,y:0,duration:.26,ease:'power2.out'},1.4)
     .to(warp,{scale:1.06,duration:.87},1.25)
     .to('.photo img',{scale:1.06,duration:.87},1.25)
-  animateFolders()
+  const clearFolders=animateFolders()
   const footer=gsap.timeline({scrollTrigger:{trigger:'#contact',start:'top 96%',end:'bottom bottom',scrub:true}})
   footer.fromTo('.endmark svg',{scaleY:.5,yPercent:-73,transformOrigin:'center'},{scaleY:1.07,yPercent:-4,duration:.75,ease:'power2.out'},0)
     .to('.endmark svg',{scaleY:1,yPercent:0,duration:.25,ease:'sine.out'},.75)
@@ -123,7 +124,7 @@ mm.add(motion,()=>{
   footer.eventCallback('onUpdate',()=>{
     $('.endmark svg').style.filter=footer.progress()>.997?'none':'url(#melt)'
   })
-  return ()=>{returning?.progress(1);portrait?.dispose();$('.endmark svg').style.filter='';gsap.ticker.remove(frame);lenis.destroy();lenis=null}
+  return ()=>{clearFolders();returning?.progress(1);portrait?.dispose();$('.endmark svg').style.filter='';gsap.ticker.remove(frame);lenis.destroy();lenis=null}
 })
 function navigate(id){
   const target=document.getElementById(id)
