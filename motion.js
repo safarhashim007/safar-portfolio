@@ -32,47 +32,89 @@ export function animateFolders() {
   return stackFolders(entries)
 }
 
-// Stop each folder one tab below the previous one. At the last stop the
-// entire stack moves up together, leaving a clean boundary with the footer.
+function smoothStep(value) {
+  const t = gsap.utils.clamp(0, 1, value)
+  return t * t * (3 - 2 * t)
+}
+
+// Round off the transition from free scrolling to a stationary tab.
+// Outside this short interval the stack stays locked to the scroll position.
+function pinTravel(travel) {
+  const radius = .24
+  if (travel <= -radius) return 0
+  if (travel >= radius) return travel
+  return (travel + radius) ** 2 / (4 * radius)
+}
+
 function stackFolders(entries) {
   const list = document.querySelector('#rows')
-  const folders = entries.slice(0, -1).map(entry => ({
-    shift:gsap.quickSetter(entry, 'y', 'px'),
-    content:entry.querySelector('.folder-content'),
-    fade:gsap.quickSetter(entry.querySelector('.scribble'), 'opacity')
+  const folders = entries.map(entry => ({
+    tab: entry.querySelector('.row'),
+    shift: gsap.quickSetter(entry, 'y', 'px'),
+    content: entry.querySelector('.folder-content'),
+    fade: gsap.quickSetter(entry.querySelector('.scribble'), 'opacity'),
+    bounce: null,
+    lastFold: -1
   }))
-  let distance, compactScale
-  function measure(){
+  const last = folders.length - 1
+  let distance, compactScale, lift, previous
+
+  function measure() {
     const small = innerWidth <= 760
-    const pitch = entries[0].offsetHeight
+    const pitch = entries[0].getBoundingClientRect().height
     const step = innerWidth * (small ? .24 : .062)
     compactScale = small ? .8 : .84
+    lift = gsap.utils.clamp(4, 8, pitch * .045)
     distance = Math.max(1, pitch - step)
-    return '+=' + distance * folders.length
+    return '+=' + distance * last
   }
+
+  // Animate the tab independently so a quick flick never pulls the stack
+  // out of alignment. Leave the folder background in place to avoid seams.
+  function settle(folder) {
+    folder.bounce?.cancel()
+    folder.bounce = folder.tab.animate([
+      {translate:'0 0', easing:'ease-out'},
+      {translate:'0 ' + lift + 'px', offset:.25, easing:'ease-in-out'},
+      {translate:'0 0', offset:.64, easing:'ease-out'},
+      {translate:'0 ' + lift * .19 + 'px', offset:.79, easing:'ease-in-out'},
+      {translate:'0 0'}
+    ], {duration:410})
+  }
+
+  function render(progress, refreshing = false) {
+    const advance = progress * last
+    for (const [index, folder] of folders.entries()) {
+      const travel = advance - index
+      if (refreshing || travel < -.12) folder.bounce?.cancel()
+      if (!refreshing && previous < index && travel >= 0 && travel < 1) settle(folder)
+      if (index === last) continue
+      const shift = index === 0 ? travel : pinTravel(travel)
+      folder.shift(distance * shift)
+      const fold = smoothStep(travel)
+      if (folder.lastFold === fold && !refreshing) continue
+      folder.lastFold = fold
+      folder.content.style.transform = 'scale(' + (1 - (1 - compactScale) * fold) + ')'
+      folder.content.style.setProperty('--fold', fold)
+      folder.fade(1 - smoothStep(travel * 4))
+    }
+    previous = progress === 0 ? -1 : advance
+  }
+
   ScrollTrigger.create({
     trigger:list,
     start:()=> 'top top-=' + parseFloat(getComputedStyle(list).paddingTop),
     end:measure,
-    onUpdate({progress}){
-      const advance = progress * folders.length
-      folders.forEach((folder,index)=>{
-        const travel = Math.max(0, advance - index)
-        const fold = Math.min(1, travel)
-        folder.shift(distance * travel)
-        folder.content.style.transform = 'scale(' + (1 - (1 - compactScale) * fold) + ')'
-        folder.content.style.setProperty('--fold', fold)
-        folder.fade(Math.max(0, 1 - 5 * fold))
-      })
-    }
+    onRefresh:self=>render(self.progress, true),
+    onUpdate:self=>render(self.progress, ScrollTrigger.isRefreshing)
   })
   return () => {
-    for (const entry of entries) {
-      entry.style.removeProperty('transform')
-      const content = entry.querySelector('.folder-content')
-      content.style.removeProperty('transform')
-      content.style.removeProperty('--fold')
-      entry.querySelector('.scribble').style.removeProperty('opacity')
+    for (const [index, folder] of folders.entries()) {
+      folder.bounce?.cancel()
+      entries[index].style.removeProperty('transform')
+      folder.content.style.removeProperty('transform')
+      folder.content.style.removeProperty('--fold')
+      folder.fade(1)
     }
   }
 }
