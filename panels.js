@@ -1,3 +1,4 @@
+import {openFolder} from './folder-open'
 import {stationery} from './stationery'
 import {heatWave} from './heat'
 import gsap from 'gsap'
@@ -75,7 +76,7 @@ export function panels(getScroll){
     detail.scrollTop=0
     for(const b of detail.querySelectorAll('button'))b.onclick=back
   }
-  function enter(node,opener,i=-1){
+  function enter(node,opener,i=-1,fromFolder=false){
     animation?.kill()
     stopWave?.()
     if(!current){
@@ -97,6 +98,9 @@ export function panels(getScroll){
     if(node===about){
       animation.fromTo(node,{'--dim':0},{'--dim':.66,duration:.62},0)
         .fromTo($('.sheet'),{yPercent:105,clipPath:bow(1)},{yPercent:0,clipPath:bow(0),duration:.96,ease:'power3.out'},0)
+    }else if(fromFolder){
+      openFolder(animation,opener,detail)
+      animation.call(()=>{stopWave=heatWave(detail.querySelector('figure'),projects[i].preview)},[],.95)
     }else{
       const y=rows[i].getBoundingClientRect().top-parseFloat(getComputedStyle(detail).paddingTop)
       const head=$('.project-fixed')
@@ -214,7 +218,7 @@ export function panels(getScroll){
     e.preventDefault()
     const replacing=current===detail
     history[replacing?'replaceState':'pushState']({projectView:replacing?history.state?.projectView:true},'',paths[i])
-    enter(detail,replacing?trigger:link,i)
+    enter(detail,replacing?trigger:link,i,!replacing)
   })
   window.addEventListener('popstate',route)
   window.addEventListener('hashchange',route)

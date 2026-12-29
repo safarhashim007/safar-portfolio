@@ -311,3 +311,29 @@ dialog::backdrop{background:transparent}
   }
   #rows .entry .row .pencil-line{width:46%}
 }
+
+/* The folder hinge stays on the bottom edge as the cover swings out. */
+#rows .entry.unfolding{z-index:3}
+#rows .unfolding .row::before,
+#rows .entry.unfolding::before{
+  content:"";
+  position:absolute;
+  inset:var(--lip) 0 0;
+  background:var(--folder);
+}
+#rows .entry.unfolding::before{
+  inset:calc(-.68 * var(--lip)) auto auto calc(var(--start) + 4%);
+  width:42%;
+  height:calc(var(--pitch) + .68 * var(--lip));
+  border-radius:1.5vw 1.5vw 0 0;
+  background:color-mix(in srgb,var(--folder),black 23%);
+  box-shadow:inset 0 -3vw 4vw #0002;
+}
+@media(max-width:760px){
+  #rows .entry.unfolding::before{width:86%;border-radius:4vw 4vw 0 0}
+}
+#rows .unfolding .folder-print,#rows .unfolding .scribble{visibility:hidden}
+#detail.unfolding{background:transparent;overflow:hidden}
+.folder-curtain,.travelling-print{position:fixed;pointer-events:none}
+.folder-curtain{inset:0;background:black;z-index:-1}
+.travelling-print{z-index:3;box-shadow:0 12px 32px #0003}
