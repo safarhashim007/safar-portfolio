@@ -1,12 +1,12 @@
 /* Project directory and detail view share the same baseline and columns. */
-.facts,.project-info,.outbound,.return-note,.sheet,.sheet button,.facts button,.reel-end,.reel-end button{
+.facts,.project-info,.project-controls,.project-controls button,.project-facts,.return-note,.sheet,.sheet button,.facts button,.reel-end,.reel-end button{
  font:800 clamp(13px,.91vw,22px)/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em
 }
 .facts{display:grid;grid-template-columns:50% 25% 1fr auto;min-height:max(40px,2.78vw);align-items:center;border-top:1px solid}
 .facts>:nth-child(2){padding-left:calc(var(--pad)*.5)}
 .facts>:nth-child(3){padding-left:calc(var(--pad)*.75)}
-:is(.facts,.project-info,.directory) small{font:inherit;font-size:.66em;vertical-align:baseline;margin-right:.55em}
-:is(.facts,.project-info,.directory) small::after{content:':'}
+:is(.facts,.project-facts,.project-info,.directory) small{font:inherit;font-size:.66em;vertical-align:baseline;margin-right:.55em}
+:is(.facts,.project-facts,.project-info,.directory) small::after{content:':'}
 .facts button,.reel-end button{text-align:left;justify-self:start;padding:10px 0}
 .repository{display:inline-block;padding:10px 0}
 .facts b{margin-left:1em;color:var(--accent)}
@@ -15,21 +15,24 @@ body:has(dialog[open]){overflow:hidden}
 dialog{max-width:none;max-height:none;position:fixed;inset:0;border:0;width:100%;height:100dvh;margin:0;overscroll-behavior:contain}
 dialog::backdrop{background:transparent}
 #detail{--gap:var(--pad);padding:var(--gap);background:#000;color:white;overflow:hidden;isolation:isolate}
-.project-fixed{position:relative;height:100%}
-.project-fixed .row{cursor:pointer}
-.outbound{position:absolute;right:0;top:0;padding-bottom:16px}
-.project-info{position:absolute;bottom:0;right:0;width:calc(50% - var(--gap)/2);display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.project-fixed{margin-left:calc(50% + var(--gap)/2);height:100%;display:flex;flex-direction:column}
+.project-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.project-controls :is(a,button){padding:10px 0}
+.project-initials{font:800 min(19.5vw,44svh)/.86 var(--display);letter-spacing:-.005em;margin-block:.02em .12em}
+.project-facts{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px;border-top:1px solid;padding-block:12px}
+.project-facts small{white-space:nowrap}
+.project-info{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding-top:var(--gap)}
 .project-info>div{display:flex;align-items:baseline}
 .project-info h2,.essay h3,.sheet h2,.sheet h3{font:inherit;padding:0;border:0;margin:0;letter-spacing:inherit}
 .project-info a{display:block;margin-top:10px;text-decoration:underline;text-underline-offset:3px}
-.project-flow{position:absolute;inset:0 auto 0 var(--gap);width:calc(50% - var(--gap)*1.5);overflow:auto;scrollbar-width:none;pointer-events:none;overscroll-behavior:contain}
-.project-reel{margin-top:max(23vw,43svh);padding-bottom:var(--gap);display:grid;gap:var(--gap);pointer-events:auto}
+.project-flow{position:absolute;inset:0 auto 0 var(--gap);width:calc(50% - var(--gap)*1.5);overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+.project-reel{padding-block:var(--gap);display:grid;gap:var(--gap)}
 .project-reel figure{width:100%;aspect-ratio:3/4;background:#151515;overflow:hidden}
 .project-reel img,.sheet img{display:block;width:100%;height:100%;object-fit:cover}
 .project-reel img{object-fit:contain}
-.essay{display:grid;grid-template-columns:26% 1fr;padding:var(--gap);background:#fdfdfd;color:#000;gap:12px;align-items:baseline}
+.essay{display:grid;grid-template-columns:26% minmax(0,1fr);padding:clamp(18px,1.7vw,32px);background:#fdfdfd;color:#000;gap:12px;align-items:baseline}
 .essay h3{font:800 13px/1 var(--display);text-transform:uppercase;color:var(--accent)}
-.essay p{font:800 clamp(21px,2.1vw,58px)/1.05 var(--display);text-transform:uppercase}
+.essay p{font:400 clamp(17px,1.25vw,19px)/1.55 Geist,sans-serif;overflow-wrap:anywhere}
 .reel-end{display:flex;align-items:center;justify-content:space-between;border-top:1px solid}
 .return-note{position:fixed;top:0;left:0;pointer-events:none;mix-blend-mode:difference}
 #detail .back{position:relative;z-index:2}
@@ -62,14 +65,14 @@ dialog::backdrop{background:transparent}
  .facts>:nth-child(n+3),.facts small,.facts b{display:none}
  .facts .repository{font-size:12px}
  #detail{overflow:auto}
- .project-fixed{height:auto}
- .project-fixed .row{margin-top:30px}
- .outbound{top:-26px}
- .project-info{position:static;width:100%;padding:20px 0;grid-template-columns:1fr 1fr;border-top:1px solid}
+ .project-fixed{height:auto;margin-left:0}
+ .project-initials{font-size:min(29vw,11rem);margin-block:12px}
+ .project-info{padding:12px 0 20px}
  .project-info>div{display:block}
  .project-info small{display:block;margin-bottom:6px;font-size:11px}
+ .project-info h2{font-size:clamp(22px,5vw,34px);line-height:1}
  .project-flow{position:static;pointer-events:auto;width:100%;overflow:visible}
- .project-reel{margin:0}
+ .project-reel{padding-top:0}
  .return-note{display:none}
  .essay{display:block}
  .essay h3{margin-bottom:14px}
@@ -112,7 +115,6 @@ dialog::backdrop{background:transparent}
  .hero{padding-bottom:var(--pad)}
 }
 @media(max-width:900px){
- .project-fixed .facts>:nth-child(3){display:inline;grid-area:2/1/3/3;padding:0 0 12px;color:#ddd}
  .facts b{display:inline;font-size:.78em;margin-left:.55em}
 }
 .touch-ring{pointer-events:none;position:fixed;z-index:12;width:82px;height:82px;margin:-41px;border:1px solid white;box-shadow:0 0 0 1px black,inset 0 0 0 1px black;border-radius:50%;opacity:0}

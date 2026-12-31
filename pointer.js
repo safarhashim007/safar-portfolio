@@ -37,7 +37,7 @@ export function pointer(){
   function move(event){
     if(document.body.classList.contains('opening'))return
     x=event.clientX;y=event.clientY
-    const el=event.target.closest('.sub,.directory,.project-fixed .row,.sheet .pair,.panel-signature')||
+    const el=event.target.closest('.sub,.directory,.project-initials,.sheet .pair,.panel-signature')||
       (event.target.closest('.hero')?(scrollY>innerHeight*.38?null:document.querySelector('.mast')):null)
     if(!el){clear();return}
     if(el!==active){

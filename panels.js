@@ -11,10 +11,7 @@ const categories=['Research','Software','Vision','Systems','Java','Python','Pyth
 const paths=projects.map(p=>'#work/'+p.name.toLowerCase().replaceAll(' ','-'))
 const code=i=>String(i+1).padStart(2,'0')
 const caption=(label,value)=>`<span><small>${label}</small>${value}</span>`
-const badge=i=>`<span>P.${code(i)}</span><span>${initials[i]}</span>`
-function facts(p,first){
-  return `<div class="facts">${first}${caption('Name',p.name)}${caption('Type',p.type+' / '+p.status)}${caption('Year',p.year)}</div>`
-}
+const projectContent='button,a,.project-flow,.project-info,.project-facts'
 export function panels(getScroll){
   const about=$('#about'), detail=$('#detail')
   const entries=$('#rows'),trail=$('#trail')
@@ -64,9 +61,17 @@ export function panels(getScroll){
           </div>
         </section>`:''
     detail.innerHTML=`<div class="project-fixed">
-      <div class="row" aria-hidden="true">${badge(i)}</div>
-      <a class="outbound" href="${p.repo}">GitHub ↗</a>
-      ${facts(p,'<button class="back" autofocus>← Back to home</button>')}
+      <div class="project-controls">
+        <button class="back" autofocus>← Back to home</button>
+        <a href="${p.repo}">GitHub ↗</a>
+      </div>
+      <div class="project-initials" aria-hidden="true">${initials[i]}</div>
+      <div class="project-facts">
+        <span>P.${code(i)}</span>
+        ${caption('Name',p.name)}
+        ${caption('Type',p.type+' / '+p.status)}
+        ${caption('Year',p.year)}
+      </div>
       <div class="project-info"><div><small>${p.featured?'Featured':'Info'}</small>
         <div><h2 id="case-name">${p.name}</h2>${p.title}
         ${p.demo?`<a href="${p.demo}">Demo (sign-in required) ↗</a>`:''}</div></div>
@@ -188,7 +193,7 @@ export function panels(getScroll){
     node.oncancel=e=>{e.preventDefault();back()}
     node.addEventListener('click',e=>{
       if(node===about && e.target===about)back()
-      if(node===detail && !e.target.closest('button,a,.project-flow,.project-info,.facts')&&!getSelection().toString())back()
+      if(node===detail && !e.target.closest(projectContent)&&!getSelection().toString())back()
     })
   }
   $('#about button').onclick=back
@@ -212,7 +217,7 @@ export function panels(getScroll){
   detail.onpointermove=e=>{
     const note=$('.return-note')
     if(!note)return
-    note.hidden=!!e.target.closest('button,a,.project-flow,.project-info,.facts')
+    note.hidden=!!e.target.closest(projectContent)
     note.style.transform='translate('+Math.min(innerWidth-110,e.clientX+14)+'px,'+Math.min(innerHeight-26,e.clientY+12)+'px)'
   }
   function route(){
