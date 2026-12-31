@@ -337,3 +337,14 @@ dialog::backdrop{background:transparent}
 .folder-curtain,.travelling-print{position:fixed;pointer-events:none}
 .folder-curtain{inset:0;background:black;z-index:-1}
 .travelling-print{z-index:3;box-shadow:0 12px 32px #0003}
+
+/* Optional research evidence inside a project case study. */
+.research-evidence>div{min-width:0}
+.research-evidence p{font-size:clamp(18px,1.65vw,36px)}
+.research-metrics{display:grid;gap:12px;margin:24px 0}
+.research-metrics>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #aaa}
+.research-metrics dt,.research-links{font:inherit;font-size:14px}
+.research-metrics dd{margin:0;font:800 clamp(20px,2vw,34px)/1.1 var(--display);font-variant-numeric:tabular-nums}
+.research-evidence p.research-note{font:inherit;font-size:14px;line-height:1.5;text-transform:none}
+.research-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:20px}
+.research-links a{text-decoration:underline;text-underline-offset:3px}

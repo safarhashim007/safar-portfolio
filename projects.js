@@ -7,6 +7,14 @@ export default [
     problem:'A side-by-side comparison can make a calculated score look like a measurement. How can the interface show where each value comes from?',
     action:'I connected a React and TypeScript interface to a Flask API. RDKit analyzes SMILES and generates 3D conformers. The workspace brings PubChem and RCSB records into candidate comparisons and exportable reports.',
     lesson:'A blank cell is ambiguous. Marking a property “Not evaluated” makes it clear that a result is missing.',
+    research:{
+      title:'Molecular Solubility v1.0',
+      summary:'A separate research companion predicts aqueous solubility from SMILES using the original ESOL-trained Random Forest, RDKit features and a React / FastAPI interface. The local Docker build was inference-tested; no public inference service is offered.',
+      metrics:[['RMSE (logS)','0.8278 ± 0.0484'],['MAE (logS)','0.6301 ± 0.0486'],['R²','0.8058 ± 0.0536']],
+      note:'Five reported cross-validation folds; unweighted means ± sample standard deviation, not an independent test or a confidence interval. ESOL: Delaney (2004). Non-commercial research and education only; not for clinical or formulation decisions.',
+      model:'https://huggingface.co/ssaff666/molecular-solubility',
+      evaluation:'https://github.com/safarhashim007/Drug-Target-Interaction-Visualizer-/tree/main/docs/solubility-v1'
+    },
     featured:true
   },
   {
