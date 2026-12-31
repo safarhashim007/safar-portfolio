@@ -31,6 +31,7 @@ export function openFolder(timeline, row, detail) {
   }
   timeline.eventCallback('onInterrupt', cleanup)
   timeline.eventCallback('onComplete', cleanup)
+  timeline.eventCallback('onReverseComplete', cleanup)
   timeline
     .set(print, {
       width:target.width, height:target.height, left:target.left, top:target.top,
@@ -50,4 +51,28 @@ export function openFolder(timeline, row, detail) {
     .fromTo(detail.querySelector('.project-flow'), {opacity:0},
       {opacity:1, duration:.1}, .85)
     .to(print, {opacity:0, duration:.12}, .92)
+}
+
+export function closeFolder(timeline, row, detail, finish) {
+  // Reuse the in-flight print when Back interrupts the opening. Otherwise
+  // measure again because the user may have scrolled inside the project.
+  if (!detail.classList.contains('unfolding')) {
+    timeline?.kill()
+    detail.style.removeProperty('clip-path')
+    timeline = gsap.timeline({paused:true})
+    openFolder(timeline, row, detail)
+    timeline.progress(1, true)
+  }
+  const cleanup = timeline.eventCallback('onReverseComplete')
+  timeline.eventCallback('onReverseComplete', () => {
+    cleanup()
+    finish()
+  })
+  if (timeline.time() === 0) {
+    timeline.kill()
+    finish()
+  } else {
+    timeline.timeScale(1.35).reverse()
+  }
+  return timeline
 }

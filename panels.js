@@ -1,4 +1,4 @@
-import {openFolder} from './folder-open'
+import {openFolder, closeFolder} from './folder-open'
 import {stationery} from './stationery'
 import {heatWave} from './heat'
 import gsap from 'gsap'
@@ -100,7 +100,9 @@ export function panels(getScroll){
         .fromTo($('.sheet'),{yPercent:105,clipPath:bow(1)},{yPercent:0,clipPath:bow(0),duration:.96,ease:'power3.out'},0)
     }else if(fromFolder){
       openFolder(animation,opener,detail)
-      animation.call(()=>{stopWave=heatWave(detail.querySelector('figure'),projects[i].preview)},[],.95)
+      animation.call(()=>{
+        if(!leaving)stopWave=heatWave(detail.querySelector('figure'),projects[i].preview)
+      },[],.95)
     }else{
       const y=rows[i].getBoundingClientRect().top-parseFloat(getComputedStyle(detail).paddingTop)
       const head=$('.project-fixed')
@@ -146,24 +148,26 @@ export function panels(getScroll){
       getScroll()?.start()
       trigger?.focus({preventScroll:true})
     }
-    animation?.kill()
     stopWave?.()
+    if(node===detail && motion()){
+      const bounds=trigger.getBoundingClientRect()
+      if(bounds.bottom<=0 || bounds.top>=innerHeight)align(selected)
+      animation=closeFolder(animation,trigger,detail,finish)
+      return
+    }
+    animation?.kill()
     if(!motion())return finish()
     animation=gsap.timeline({onComplete:finish})
-    if(node===about){
-      const curve={value:0}
-      animation.to(curve,{value:1,duration:.33,ease:'power2.in',onUpdate:()=>{
-        const left=Array.from({length:25},(_,i)=> (62*curve.value*(1-(i/12-1)**2))+'% '+(100-i/24*100)+'%')
-        $('.sheet').style.clipPath='polygon(0% 0%,100% 0%,100% 100%,'+left.join(',')+')'
-      }},0)
-        .to($('.sheet'),{xPercent:108,duration:.34,ease:'power3.in'},0)
-        .to(node,{'--dim':0,duration:.56},0)
-    }else{
-      animation.to($('.project-reel'),{scaleX:.38,skewY:4,transformOrigin:'left',duration:.51,ease:'power3.in'},0)
-        .to(node,{opacity:0,duration:.46,ease:'power2.inOut'},.12)
-    }
+    const curve={value:0}
+    animation.to(curve,{value:1,duration:.33,ease:'power2.in',onUpdate:()=>{
+      const left=Array.from({length:25},(_,i)=> (62*curve.value*(1-(i/12-1)**2))+'% '+(100-i/24*100)+'%')
+      $('.sheet').style.clipPath='polygon(0% 0%,100% 0%,100% 100%,'+left.join(',')+')'
+    }},0)
+      .to($('.sheet'),{xPercent:108,duration:.34,ease:'power3.in'},0)
+      .to(node,{'--dim':0,duration:.56},0)
   }
   function back(){
+    if(leaving)return
     if(current===detail && history.state?.projectView)history.back()
     else{
       if(current===detail)history.replaceState(null,'',location.pathname+location.search)
