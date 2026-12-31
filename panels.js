@@ -53,6 +53,16 @@ export function panels(getScroll){
     const p=projects[i], next=(i+1)%projects.length
     const copy=p.featured?['Problem','What I did','What I learned'].map((title,k)=>
       `<div class="essay"><h3>${title}</h3><p>${[p.problem,p.action,p.lesson][k]}</p></div>`):[]
+    const research=p.research
+    const researchSection=research?`<section class="essay research-evidence" aria-label="Molecular solubility evaluation">
+          <h3>${research.title}</h3>
+          <div>
+            <p>${research.summary}</p>
+            <dl class="research-metrics">${research.metrics.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
+            <p class="research-note">${research.note}</p>
+            <div class="research-links"><a href="${research.model}">Hugging Face model card ↗</a><a href="${research.evaluation}">Evaluation &amp; reproducibility ↗</a></div>
+          </div>
+        </section>`:''
     detail.innerHTML=`<div class="project-fixed">
       <div class="row" aria-hidden="true">${badge(i)}</div>
       <a class="outbound" href="${p.repo}">GitHub ↗</a>
@@ -64,7 +74,7 @@ export function panels(getScroll){
       </div></div>
       <div class="project-flow" tabindex="0" aria-label="${p.name} project details">
         <div class="project-reel">
-          <figure></figure>${copy.join('')}
+          <figure></figure>${copy.join('')}${researchSection}
           <div class="reel-end"><button>← Back to home</button><a href="${p.repo}">View source ↗</a></div>
         </div>
       </div><span class="return-note" hidden aria-hidden="true">Back to home</span>`
